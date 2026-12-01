@@ -77,7 +77,7 @@ claude plugin eval . --tag routing --runs 3 --ablation with-without --scaffold -
 
 An agent-frontmatter change also runs `--tag agent --ablation none` (same other flags) — plugin agents do not exist in the baseline arm.
 
-Scope limits: eval runs load only the plugin — the setup snippet (and any workspace `CLAUDE.md`) is not loaded, so rules that live only in the snippet (grade declaration, delegation criteria) are not measured. Native Windows cannot grant `Bash`, so cases must not depend on it. Results under `evals/results/` are gitignored.
+Scope limits: eval runs load only the plugin — the setup snippet (and any workspace `CLAUDE.md`) is not loaded, so rules that live only in the snippet (grade declaration, delegation criteria) are not measured. Native Windows cannot grant `Bash`, so cases must not depend on it. Writes under `.claude/` are protected paths that `--allow-tools` cannot pre-approve, so a case whose agent must edit a file there fails — seed such files elsewhere (e.g. `docs/plan/`, as `agent-coder-design` does). Results under `evals/results/` are gitignored.
 
 In `with-without` runs, Skill-fired graders are plugin-fired indicators excluded from the score — read them in the report.
 
@@ -113,6 +113,18 @@ grep -rhE '(domains|processes)/[a-z_-]+\.md' $D skills/reverse-engineering/asset
 fm() { awk 'NR>1 && /^---$/{exit} {print}' "$1"; }; for f in $D/0[1-6].*.md; do b=$(basename "$f"); fm $D/00.INDEX.md | grep -q "\"$b\"" || echo "HUB MISSING: $b"; fm "$f" | grep -qE '00\.INDEX\.md|domains/|processes/' && echo "BACKREF: $b"; for t in $(fm "$f" | grep -oE '[0-9]{2}\.[A-Za-z-]+\.md'); do fm "$D/$t" | grep -q "\"$b\"" || echo "ASYMMETRY: $b -> $t"; done; done
 for f in $D/*/_template.md; do fm "$f" | grep -E '^\s*- ' | grep -vE '^\s*- "\.\./0[1-6]\.[a-z-]+\.md"' | sed "s#^#LEAF REF ($(basename $(dirname $f))): #"; done
 ```
+
+## Agent Model Decisions
+
+The per-decision design docs live under the gitignored `.claude/`, so reviews kept re-proposing settled model changes — check this table before proposing one. Re-evaluate when: a new model generation changes alias resolution, or an eval case exists where the current model scores below 1.0.
+
+| Agent | Model | Rationale | Decided | Re-evaluate when |
+| :--- | :--- | :--- | :--- | :--- |
+| `mak:coder` | sonnet | Executes an approved design doc; judgment lives in the design (main thread), quality is backstopped by `mak:verify-checklist` + `mak:reviewer` (opus). On shortfall coder reports and the main thread re-delegates with `model: "opus"`. 2026-10-14 eval: both 1.0 (ceiling effect), coder subagent cost about −50%; adopted by user judgment despite the ceiling effect. 2026-12-01 `agent-coder-design` (discriminating), 3 runs each: sonnet 1.0 vs opus 0.93 — opus missed the Status update 2/3; in an earlier 3-run batch sonnet omitted the out-of-scope bug from the final report 2/3 (opus 0/3). No consistent gap, run cost −27% | 2026-12-01 | see above |
+| `mak:doc-editor` | haiku | 2026-10-14 eval: same score as sonnet, subagent cost about −92% | 2026-10-14 | see above |
+| `mak:analyzer` · `mak:auditor` | opus | 2026-10-22 eval vs sonnet hit the ceiling; sonnet missed analyzer's no-guessing rule once (1/3) | 2026-10-22 | see above |
+| `mak:planner` · `mak:researcher` | opus | Never measured; judgment-heavy | initial | see above |
+| `mak:reviewer` | opus, `effort: low` | Judgment-heavy review | — | see above |
 
 ## Release
 
