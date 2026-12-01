@@ -95,7 +95,7 @@ claude -p "<development request>" --plugin-dir <repo> --setting-sources project
 
 ### Local smoke — `skills/` · `agents/` · `hooks/` · manifest changed (what actually ships)
 
-`claude plugin marketplace add <repo path>` → `claude plugin install mak@mw-agent-kit` → check skills/agents appear and that a `mak:coder` `git commit` attempt is blocked by the hook. Note: with a same-version local marketplace, `plugin update` does NOT refresh the cache — bump `version` in plugin.json or uninstall/reinstall
+`claude plugin marketplace add <repo path>` → `claude plugin install mak@mw-agent-kit` → check skills/agents appear, that a `mak:coder` `git commit` attempt is blocked by the hook, and that a session started with the text inside the mak marker block of `~/.claude/CLAUDE.md` altered (or with `MAK_CLAUDE_MD` pointing at an altered copy) shows the snippet drift notice while an unaltered block shows none. Note: with a same-version local marketplace, `plugin update` does NOT refresh the cache — bump `version` in plugin.json or uninstall/reinstall
 
 ### setup/teardown round-trip — inject/remove logic changed
 

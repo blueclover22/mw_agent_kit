@@ -26,7 +26,7 @@ Development rules are split across two files: [CLAUDE.md](CLAUDE.md) holds the r
 ## Verification
 
 1. `claude plugin validate .`
-2. `bash scripts/check.sh` — consistency, size, snippet-mirror, and git-guard hook checks; must print `OK` (exit 0). CI runs this on push and PR
+2. `bash scripts/check.sh` — consistency, size, snippet-mirror, and hook checks; must print `OK` (exit 0). CI runs this on push and PR
 
 Conditional checks (graph connectivity, local smoke, setup/teardown round-trip, doc-set closure, behavior eval, snippet probe) live in [docs/maintenance.md](docs/maintenance.md) §Conditional Verification; `CLAUDE.md` §Verification Commands lists their triggers. Graph connectivity is the only check that catches a component nothing routes into — run it on every skill/agent add, remove, or rewire.
 

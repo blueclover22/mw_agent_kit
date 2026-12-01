@@ -39,7 +39,7 @@ The repository root is the plugin root; the manifest lives at `.claude-plugin/pl
 This is a Markdown/JSON repository — no build or unit tests. Run 1–2 after every change; the rest are conditional and their procedures live in `docs/maintenance.md`. This list is what tells you when to go read them.
 
 1. `claude plugin validate .` — manifest/structure validation
-2. `bash scripts/check.sh` — consistency, size, snippet-mirror, and git-guard hook checks; must print `OK` (exit 0). CI runs this on push and PR
+2. `bash scripts/check.sh` — consistency, size, snippet-mirror, and hook checks; must print `OK` (exit 0). CI runs this on push and PR
 
 **Conditional** — when one of these applies, run the matching procedure in `docs/maintenance.md` §Conditional Verification:
 

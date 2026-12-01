@@ -151,6 +151,32 @@ report "git guard hook" "$(
   hook_case 0 mak:coder 'git status' 'Check before git commit'
 )"
 
+# Snippet drift notice. The target CLAUDE.md is a temp file passed through MAK_CLAUDE_MD.
+snippet_case() {
+  # $1 = 1 if a notice is expected else 0, $2 = case label, $3 = target path
+  out=$(CLAUDE_PLUGIN_ROOT=. MAK_CLAUDE_MD="$3" sh hooks/check-snippet.sh)
+  rc=$?
+  [ "$rc" -eq 0 ] || echo "$2: expected exit 0, got $rc"
+  if [ "$1" -eq 1 ]; then
+    printf '%s\n' "$out" | grep -q '^{"systemMessage":"mak: .*"}$' || echo "$2: expected a systemMessage, got '$out'"
+  else
+    [ -z "$out" ] || echo "$2: expected no output, got '$out'"
+  fi
+}
+snip_tmp=$(mktemp)
+report "snippet drift hook" "$(
+  { echo '# user rules'; echo; cat "$snippet_ko"; echo; echo; } > "$snip_tmp"
+  snippet_case 0 "ko match" "$snip_tmp"
+  { echo '# user rules'; cat "$snippet_en"; } | sed 's/$/\r/' > "$snip_tmp"
+  snippet_case 0 "en match (CRLF)" "$snip_tmp"
+  sed '3s/$/ drift/' "$snippet_en" > "$snip_tmp"
+  snippet_case 1 "mismatch" "$snip_tmp"
+  echo '# user rules only' > "$snip_tmp"
+  snippet_case 0 "no markers" "$snip_tmp"
+  snippet_case 0 "no file" "$snip_tmp.missing"
+)"
+rm -f "$snip_tmp"
+
 if [ "$fail" -ne 0 ]; then
   exit 1
 fi
