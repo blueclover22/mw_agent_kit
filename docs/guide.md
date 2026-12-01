@@ -151,7 +151,7 @@ claude plugin install mak@mw-agent-kit
 | 프로젝트 특화 규칙 (권장) | `<project>/.claude/CLAUDE.md` 직접 작성 | 검증 명령·문서 경로·도메인 규칙 등 프로젝트 고유 사항. skill 들이 이 파일을 우선 참조한다 |
 | 제거 | `/mak:teardown` → `claude plugin uninstall` | 마커 블록 원복 후 삭제 |
 
-설계 문서 기본 경로는 `.claude/mak/plan/` 이며, 프로젝트 `.claude/CLAUDE.md` 에 다른 경로를 명시하면 그쪽이 우선한다 (`mak:design-doc-template` §Save location 이 SSOT).
+설계 문서 기본 경로는 `.claude/mak/plan/` 이며, 프로젝트 `.claude/CLAUDE.md` 에 다른 경로를 명시하면 그쪽이 우선한다 (`mak:design-doc-template` §Save location 이 SSOT). `.claude/` 는 Claude Code 의 보호 경로라, default·acceptEdits 모드에서는 이 경로에 쓸 때마다(`mak:coder` 의 §5.0 Status 갱신 포함) 승인을 묻고 allow 규칙으로도 미리 승인되지 않으며, `-p` 같은 비대화 실행에서는 거부된다. 승인 창을 줄이려면 (auto 모드에서는 분류기가 판단) 프로젝트 `.claude/CLAUDE.md` 에 `docs/plan/` 같은 경로를 지정하고 기존 문서를 직접 옮긴다.
 
 > 기계적 강제(비밀 파일 read-deny, 검증 명령 allow, 훅 등)는 프로젝트·개인 환경마다 달라 플러그인에 포함하지 않는다. 필요하면 `~/.claude/settings.json` / `<project>/.claude/settings.json` 에서 직접 구성한다. 예외는 플러그인 훅 두 개다. 서브에이전트 git 가드는 `mak:*` agent 의 `git commit`·`git push` 를 차단하며, 메인 스레드와 다른 agent 에는 적용되지 않는다. 실수 방지용이며 보안 경계가 아니다. snippet 불일치 알림은 세션 시작 시 `~/.claude/CLAUDE.md` 의 mak 블록이 설치된 플러그인의 snippet 과 다르면 `/mak:setup` 재실행을 안내한다 — 사용자 파일은 수정하지 않고 알림만 한다. **agent 의 "문서만 수정"·"코드 수정 금지" 류 제약은 프롬프트 수준 규칙**이라(도구 목록으로 표면은 좁혀 두었지만) 오작동·프롬프트 주입까지 기술적으로 막지는 못한다 — 민감한 코드베이스에서는 권한 설정·샌드박스·명령 허용 목록으로 보완한다.
 
@@ -193,4 +193,5 @@ claude plugin install mak@mw-agent-kit
 - **필요한 만큼만 쓴다** — Trivial / Small 위주 프로젝트라면 `mak:verify-checklist` 만으로 시작하고, 필요할 때 dev-kickoff → planner/reviewer 로 올린다. 문서 세트도 `_(TODO)_` 를 남기며 단계적으로 채운다.
 - **관측** — 보고 전 자가검토(verify-checklist §Self-Check)를 습관화한다: 변경 라인=요청 직결? 범위 밖 수정 없나? 검증 수행했나?
 - **회귀 점검** — fork 에서 skill/규칙을 고치면 대표 시나리오 2개로 흐름을 수동 확인한다: ① Trivial 작업이 게이트에 막히지 않는가 ② Standard 새 기능이 "승인 전 구현 금지 / planner 는 자문만 / 집필 1회 / reviewer 코드 미수정" 을 지키는가.
+- **긴 구현은 `/goal` 로 끝까지** — 승인된 설계의 구현이 여러 단계라 중간에 멈추는 일이 잦으면, 구현을 시작할 때 Claude Code 내장 `/goal` 을 직접 입력한다. 예: `/goal <설계 문서 경로> §5.0 의 모든 행이 ✅ done 이고 각 단계의 검증 결과가 대화에 표시됨`. 판정 모델은 명령을 실행하지 않고 대화만 보므로, `mak:verify-checklist` 의 `## Verification Results` 보고가 판정 근거가 된다. 무인으로 이어 가려면 auto 모드가 필요하고 판정 비용이 따로 든다. Claude 가 대신 켤 수 없는 사용자 명령이라 mak 흐름은 이를 제안하지 않는다.
 - **메모리** — 반복되는 교정·선호·결정은 프로젝트 `CLAUDE.md` / `docs/` / Claude Code 메모리 중 적절한 곳에 누적한다.

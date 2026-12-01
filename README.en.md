@@ -163,7 +163,7 @@ The basic development flow:
 
 - The slash menu may show skills without the `mak:` prefix (older Claude Code display behavior). Regardless of display, both `/mak:brainstorming` (canonical) and `/brainstorming` (shorthand) work; if another skill claims the same name, only the prefixed form remains valid.
 - Obvious Trivial / Small work (typos, one-liners) skips the process entirely.
-- Design docs are saved under the project's `.claude/mak/plan/` by default.
+- Design docs are saved under the project's `.claude/mak/plan/` by default. `.claude/` is a Claude Code protected path: in default and acceptEdits modes every write there (including `mak:coder`'s §5.0 Status updates) asks for approval and allow rules cannot pre-approve it, and non-interactive runs such as `-p` deny it. To cut those prompts (auto mode routes them to its classifier instead), set a path such as `docs/plan/` in the project `.claude/CLAUDE.md` and move existing docs there yourself.
 - Picking up a handed-off session, or unsure what to work on next? Start with `/mak:dev-resume` — it derives progress, problems, and next-step candidates from the documents.
 - To analyze and document an existing project, use `/mak:reverse-engineering`.
 

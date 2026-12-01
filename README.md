@@ -163,7 +163,7 @@ claude plugin eval . --tag smoke --runs 1 --ablation none --scaffold --no-publis
 
 - 슬래시 메뉴에서 skill 이 `mak:` prefix 없이 보일 수 있습니다(Claude Code 구버전 표시 방식). 표시와 무관하게 `/mak:brainstorming` 정식 형태와 `/brainstorming` 단축 형태 모두 동작하며, 같은 이름의 다른 skill 이 생기면 prefix 형태만 유효합니다.
 - 명백한 Trivial / Small 작업(오타·1줄 수정 등)은 위 절차 없이 바로 수정합니다.
-- 설계 문서는 기본적으로 프로젝트의 `.claude/mak/plan/` 하위에 저장됩니다.
+- 설계 문서는 기본적으로 프로젝트의 `.claude/mak/plan/` 하위에 저장됩니다. `.claude/` 는 Claude Code 의 보호 경로라, default·acceptEdits 모드에서는 이 경로에 쓸 때마다(`mak:coder` 의 §5.0 Status 갱신 포함) 승인을 묻고 allow 규칙으로도 미리 승인되지 않으며, `-p` 같은 비대화 실행에서는 거부됩니다. 승인 창을 줄이려면 (auto 모드에서는 분류기가 판단) 프로젝트 `.claude/CLAUDE.md` 에 `docs/plan/` 같은 경로를 지정하고 기존 문서를 직접 옮기세요.
 - 세션을 이어받거나 다음에 할 작업 자체가 미정이면 `/mak:dev-resume` 으로 시작합니다 — 문서에서 진행 상황·문제점·다음 후보를 뽑아 줍니다.
 - 기존 프로젝트를 분석해 문서화하려면 `/mak:reverse-engineering` 을 사용합니다.
 
