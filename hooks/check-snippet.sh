@@ -9,8 +9,10 @@ snippet_ko="${CLAUDE_PLUGIN_ROOT}/skills/setup/assets/claude-md-snippet.ko.md"
 snippet_en="${CLAUDE_PLUGIN_ROOT}/skills/setup/assets/claude-md-snippet.en.md"
 [ -r "$target" ] && [ -r "$snippet_ko" ] && [ -r "$snippet_en" ] || exit 0
 
-# Not installed (no begin marker) or damaged (several) — damage is mak:setup's job.
-[ "$(tr -d '\r' < "$target" | grep -c '^<!-- mak:begin')" = 1 ] || exit 0
+# Not installed (no begin marker) or damaged (not exactly one begin before exactly one end) —
+# damage is mak:setup's job.
+tr -d '\r' < "$target" | awk '/^<!-- mak:begin/ { b++; bl = NR } /^<!-- mak:end -->/ { e++; el = NR }
+  END { exit !(b == 1 && e == 1 && bl < el) }' || exit 0
 
 # Strip CR and drop trailing blank lines.
 normalize() {
