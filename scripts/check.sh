@@ -22,10 +22,10 @@ report "old path ~/.claude/skills" "$(grep -rn "~/.claude/skills" skills/ agents
 # Old design-doc path.
 report "old design-doc path .claude/docs" "$(grep -rn "\.claude/docs" skills/ agents/)"
 
-# Korean residue outside the setup snippet. UTF-8 locale is required: without it
-# (e.g. Git Bash with LANG unset) the Hangul range matches any non-ASCII byte such as an em dash.
-# Code points, not [가-힣]: glibc rejects that range under C.UTF-8 and the check would silently pass.
-report "Korean residue" "$(LC_ALL=C.UTF-8 grep -rlP '[\x{AC00}-\x{D7A3}]' skills/ agents/ | grep -v claude-md-snippet)"
+# Korean residue outside the setup snippet. perl decodes UTF-8 itself (-CSD), so the Hangul
+# code-point range works regardless of locale — grep -P is GNU-only and [가-힣] is locale-dependent.
+report "Korean residue" "$(find skills agents -type f ! -name 'claude-md-snippet*' \
+  -exec perl -CSD -ne 'if (/[\x{AC00}-\x{D7A3}]/) { print "$ARGV\n"; close ARGV }' {} +)"
 
 # Bare (unprefixed) skill/agent names in backticks. Match-level, not line-level,
 # so a bare name on the same line as a mak:-prefixed one is still caught.
@@ -158,7 +158,9 @@ snippet_case() {
   rc=$?
   [ "$rc" -eq 0 ] || echo "$2: expected exit 0, got $rc"
   if [ "$1" -eq 1 ]; then
-    printf '%s\n' "$out" | grep -q '^{"systemMessage":"mak: .*"}$' || echo "$2: expected a systemMessage, got '$out'"
+    # Exactly one line, and that line is the notice — extra output would corrupt the hook protocol.
+    [ "$(printf '%s\n' "$out" | wc -l)" -eq 1 ] && printf '%s\n' "$out" | grep -q '^{"systemMessage":"mak: .*"}$' \
+      || echo "$2: expected a single systemMessage line, got '$out'"
   else
     [ -z "$out" ] || echo "$2: expected no output, got '$out'"
   fi
@@ -167,7 +169,7 @@ snip_tmp=$(mktemp)
 report "snippet drift hook" "$(
   { echo '# user rules'; echo; cat "$snippet_ko"; echo; echo; } > "$snip_tmp"
   snippet_case 0 "ko match" "$snip_tmp"
-  { echo '# user rules'; cat "$snippet_en"; } | sed 's/$/\r/' > "$snip_tmp"
+  { echo '# user rules'; cat "$snippet_en"; } | awk '{ printf "%s\r\n", $0 }' > "$snip_tmp"
   snippet_case 0 "en match (CRLF)" "$snip_tmp"
   sed '3s/$/ drift/' "$snippet_en" > "$snip_tmp"
   snippet_case 1 "mismatch" "$snip_tmp"
