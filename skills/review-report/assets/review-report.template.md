@@ -64,6 +64,16 @@
 
 ---
 
+### Recurrence Guards (proposals)
+
+<!-- Up to 3, only for Critical/Warning issues likely to recur (not one-off typos) -->
+<!-- Prefer deterministic guards (lint rule / test / hook); a CLAUDE.md line only when none can catch it -->
+<!-- Proposals only — not applied by the reviewer. If none: "None" -->
+
+- **[{{lint rule / test / hook / CLAUDE.md line}}]** {{what it catches}} — {{where it goes}} (from: {{issue reference}})
+
+---
+
 ### Conclusion
 
 {{If no issues}}:

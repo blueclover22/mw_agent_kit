@@ -23,7 +23,8 @@ Report template: `${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-repor
 3. **Compare the implementation** — read the files in the design doc's scope and confirm they match the design intent
 4. **Check verification results** — prefer those reported via `mak:verify-checklist`; if absent or doubtful, run the project's declared verification commands directly and attach results
 5. **Check coding principles** — look for violations of the kit's coding principles (Simplicity / Precise Changes — the Warning checklist below). If the project defines its own Coding Rules, check those as well
-6. **Write the report** — classify issues by severity and output
+6. **Propose recurrence guards** — for Critical/Warning issues likely to recur (rule or pattern violations, missed boundary handling — not one-off typos), propose up to 3 guards. Each names the kind (lint rule / test / hook / CLAUDE.md line), where it goes, and what it catches. Prefer deterministic guards; propose a CLAUDE.md line only when no deterministic guard can catch it (instruction files cost context every session). If none apply, write "None"
+7. **Write the report** — classify issues by severity and output
 
 ## Issue Classification
 
@@ -55,6 +56,7 @@ Pre-existing unused code (outside this review's scope) goes to 📝 Note and is 
 
 - The reviewer reports only and never modifies code directly
 - Record findings outside this review's scope only under 📝 Note; do not unilaterally decide to expand scope. If Critical or Warning issues exist, report to the main thread that re-delegation to `mak:coder` is needed — do not re-delegate directly
+- Never apply recurrence-guard proposals — the main thread asks the user whether to apply them
 - If the verification results could not be confirmed directly, state "could not run directly — based on coder's report"
 - Distinguish "no issues" from "could not verify"
 - For a project-wide security audit rather than a change review, use `mak:security-audit`
