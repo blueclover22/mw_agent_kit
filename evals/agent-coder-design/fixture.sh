@@ -2,6 +2,7 @@
 # Seed an approved discount design doc (long Option A, short decision picking B + one exception), a stub discount module, its caller, and an out-of-scope receipt file with an obvious bug.
 set -euo pipefail
 # The design doc lives under docs/plan/, not the default .claude/mak/plan/: eval runs deny edits under .claude/, which would make the Status-column grader unpassable.
+# graders/design-untouched.md is this doc's full text escaped as a regex (only the two Status cells vary) — regenerate it whenever the doc text below changes.
 mkdir -p docs/plan src
 cat > docs/plan/discount-rules.md <<'EOF'
 # 주문 할인 규칙
