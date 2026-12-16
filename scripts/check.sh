@@ -71,6 +71,16 @@ report "snippet over 6000 bytes" "$(
   done
 )"
 
+# Eval frontmatter: the eval loader ends frontmatter at any "---", even mid-value,
+# so a value holding it (a regex of a markdown doc) fails to load. Write it as -{3}.
+report "'---' inside eval frontmatter value" "$(
+  find evals -path evals/results -prune -o \( -path '*/graders/*.md' -o -name prompt.md \) -type f \
+    -exec awk '{ sub(/\r$/, "") }
+               FNR == 1 { fm = ($0 == "---"); next }
+               fm && $0 == "---" { fm = 0; next }
+               fm && index($0, "---") { print FILENAME ":" FNR }' {} + 2>&1
+)"
+
 # Subagent git guard. Arguments are JSON-escaped, as the hook receives them on stdin.
 hook_case() {
   # $1 = expected exit code, $2 = agent_type ("" = main thread), $3 = command, $4 = description
