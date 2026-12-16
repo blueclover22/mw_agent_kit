@@ -23,7 +23,11 @@ Check code style and static-analysis errors. e.g. `pnpm lint`, `cargo clippy`, `
 
 ### ③ Unit Tests
 
-Confirm the changed logic does not break existing contracts. e.g. `pnpm test`, `cargo test`, `go test ./...`, `mvn test`.
+Confirm the changed logic does not break existing contracts. Keep memory use minimal:
+
+- **Scope first** — run the tests for the changed code, e.g. `cargo test -p <crate> <filter>`, `pnpm vitest related <files>`, `go test ./<pkg>/...`, `mvn test -pl <module>`. Run the full suite once, before a Standard-or-above stage goes to review — in a parallel delegation the main thread runs it, each delegation runs only its scoped tests
+- **Limit concurrency when builds or tests are heavy** — e.g. `CARGO_BUILD_JOBS=<n>` / `-j <n>`, `-- --test-threads=<n>`, jest `--maxWorkers=<n>`
+- **Resource settings are project config** — for link-time memory spikes (Rust: `debug = "line-tables-only"`, `split-debuginfo`, `lld`/`mold`), propose the change to the user; never edit build config yourself
 
 ### ④ Format
 
@@ -87,6 +91,7 @@ Ask yourself the following before writing the verification report. Clean up simp
 - [ ] Did any unrequested "improvement" of adjacent code/comments/formatting slip in? (Precise Changes)
 - [ ] Are all unused imports/variables/functions introduced by your change cleaned up? (Precise Changes)
 - [ ] Were unrequested features / speculative flexibility / impossible-scenario error handling added? (Simplicity)
+- [ ] Does each test you added guard a changed behavior existing tests miss, without duplicating one, placed per the existing test structure? (Simplicity; criteria: `mak:test-audit` §Checklist)
 - [ ] Are all items in the design doc §5.0 success criteria or `Step → verify` table actually met? (Goal-driven)
 - [ ] For each step whose verify criterion just passed, was its §5.0 `Status` cell updated (by the main thread in a parallel run)? (Goal-driven)
 

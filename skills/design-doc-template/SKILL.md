@@ -18,69 +18,16 @@ Template file: `${CLAUDE_PLUGIN_ROOT}/skills/design-doc-template/assets/design-d
 - Recording already-organized options and a recommendation in design-doc form
 - Fixing a design confirmed after mak:brainstorming / mak:dev-kickoff into an official document
 
-## Section Structure
-
-### Required sections (keep order)
-
-| # | Section | Core question |
-| :--- | :--- | :--- |
-| 1 | Purpose / Non-goals | Why do this? What is out of scope? |
-| 2 | Current State Analysis | What is the state now? What is the problem? |
-| 3 | Design Direction | How will it be solved? What are the options? |
-| 4 | Scope of Changes | Which files/components change? |
-| 5 | Verification Plan | How will it be verified? |
-| 6 | Decisions Needed | What must be chosen before approval? |
-| 7 | Assumptions / Unverified Areas | What was assumed or not confirmed? |
-| 8 | References | Related files, commits, external docs |
-
-### Optional sections
-
-- `Implementation Checklist` — when a stepwise task list is needed
-- `Schema / Type Definitions` — when data-structure changes are included
-
 ## Writing Rules
 
-### Meta block (top of file, no YAML frontmatter)
+The template carries the section order (§1–§8, keep it), the meta block, and the table shapes. Rules it does not carry:
 
-```
-> Target: <files or modules being changed>
-> Related rules: <paths of related convention docs>
-> Date: YYYY-MM-DD
-> Status: draft (needs approval before implementation) | approved | in progress | done
-```
-
-### Option comparison table
-
-When there are 2+ options, always compare in a table. Bold the recommendation.
-
-```markdown
-| Option | Description | Pros | Cons |
-| :--- | :--- | :--- | :--- |
-| **A. <name>** (recommended) | ... | ... | ... |
-| B. <name> | ... | ... | ... |
-| C. <name> | ... | ... | ... |
-
-**Recommendation**: **A**. <1–2 sentence reason>
-```
-
-### "Assumption" notation
-
-Unconfirmed facts and assumptions must be explicitly marked.
-
-```markdown
-- **Assumption**: <unconfirmed fact>. Verify during implementation.
-- **Unreviewed**: <item not yet examined>.
-```
-
-### Scope-of-changes table columns
-
-```markdown
-| # | File | Change type | Content |
-| :-- | :--- | :--- | :--- |
-| 1 | `<file path>` | create / modify / delete | <summary of change> |
-```
-
-Change types: `create` / `modify` / `delete` / `move` / `rename`
+- **Optional sections** — `Implementation Checklist` (stepwise task list), `Schema / Type Definitions` (data-structure changes)
+- **Meta block** — blockquote lines at the top of the file, never YAML frontmatter
+- **Meta `Status`** — `draft` (needs approval before implementation) / `approved` / `in progress` / `done`
+- **Options** — 2+ options are always compared in a table, the recommendation in bold, with at least one simpler alternative
+- **Assumptions** — every unconfirmed fact is marked (`**Assumption**` / `**Unreviewed**`) in §7
+- **Change types** in §4 — `create` / `modify` / `delete` / `move` / `rename`
 
 ### Save location — SSOT for all mak skills/agents
 
@@ -105,19 +52,7 @@ Large single-concern work split across PRs (e.g. structural refactor, sequential
 
 ### Verification plan — Step → verify table (§5.0)
 
-For multi-step work, include this table as §5.0 inside §5 Verification Plan. Single-step work may state a one-line success criterion instead.
-
-```markdown
-### 5.0 Success Criteria / Step → verify
-
-| # | Step | verify (success criterion) | Status |
-| :-- | :--- | :--- | :--- |
-| 1 | <step description> | <measurable verification> | ✅ done |
-| 2 | <step description> | <measurable verification> | ▶ in progress |
-| 3 | <step description> | <measurable verification> | ⬜ todo |
-```
-
-Success criteria must be verifiable (no vague criteria like "it just works").
+Multi-step work uses the template's §5.0 table; single-step work may state a one-line success criterion instead. Success criteria must be verifiable (no vague criteria like "it just works").
 
 **Step status column** — write every row as `⬜ todo` when the doc is created. Advancing a row is the **implementer's** job, not this skill's: whoever implements the step (the `mak:coder` agent, or the main thread implementing directly) moves it **only after its verify criterion actually passes** (`▶ in progress` for the row being worked). In a parallel run the main thread moves it instead, because concurrent edits to one doc collide. This column is the document's progress record: it lets `mak:dev-resume` read how far work got instead of inferring it from commits and code. Keep it here only — the meta block's `Status` tracks the **document** (draft/approved/in progress/done), this column tracks **each step**, and no other place restates either.
 
@@ -127,6 +62,7 @@ Self-check after writing:
 
 - [ ] All "TBD", "TODO", and incomplete sentences removed?
 - [ ] No contradictions between sections?
+- [ ] No requirement readable two ways? (pick one and make it explicit)
 - [ ] Scoped to a single implementation cycle?
 - [ ] Every question in §6 has a recommendation?
 - [ ] All assumptions/uncertainties recorded in §7?
@@ -135,6 +71,7 @@ Self-check after writing:
 - [ ] No unrequested features / speculative flexibility or configuration / impossible-scenario error handling / excessive abstraction?
 - [ ] Every file/line in §4 directly connected to the user's request?
 - [ ] §5.0 contains a measurable success criterion or `Step → verify` table?
+- [ ] Does each test in §5.1 guard a changed behavior existing tests miss, in the existing test structure (or does §5.1 say "None — covered by …")? (criteria: `mak:test-audit` §Checklist)
 
 ## References
 

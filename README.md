@@ -4,7 +4,7 @@
 >
 > English version: [README.en.md](README.en.md)
 
-`mak` 은 어떤 언어·스택의 프로젝트에서도 동일한 개발 프로세스를 재현하기 위한 Claude Code 플러그인입니다. skill 13종과 agent 7종을 제공하며, 특정 프레임워크나 빌드 도구에 종속되지 않습니다.
+`mak` 은 어떤 언어·스택의 프로젝트에서도 동일한 개발 프로세스를 재현하기 위한 Claude Code 플러그인입니다. skill 14종과 agent 7종을 제공하며, 특정 프레임워크나 빌드 도구에 종속되지 않습니다.
 
 ---
 
@@ -76,7 +76,7 @@ claude plugin uninstall mak@mw-agent-kit
 
 ## 4. 구성
 
-### Skills (13종)
+### Skills (14종)
 
 | skill | 역할 |
 | :--- | :--- |
@@ -89,6 +89,7 @@ claude plugin uninstall mak@mw-agent-kit
 | `/mak:review-report` | 리뷰 절차·보고서 형식 (Critical/Warning/Pass/메모) |
 | `/mak:security-audit` | 프로젝트 전체 보안 점검 — OWASP Top 10:2025 + 스택별 모듈, 보고서를 `docs/security/` 에 저장 (코드 수정 금지) |
 | `/mak:doc-audit` | 문서 ↔ 문서 정합성 감사 + 문서가 인용한 코드 경로·심볼의 실재성 대조 |
+| `/mak:test-audit` | 기존 테스트 코드 점검 — 중복·가치 낮음·구조 이탈·방치·불안정·자원 과다·공백을 근거와 함께 보고하고 정리안 제안 (명시 요청 시, 테스트 실행·수정 금지) |
 | `/mak:commit` | 작업 마무리 커밋 — 게이트 통과 후 커밋, 변경 내용 한눈 보고. push 등 기타 git 명령은 명시 요청 시에만 |
 | `/mak:setup` | 공통 규칙(Workflow 등급·코딩 원칙 매핑·위임 규칙)을 `~/.claude/CLAUDE.md` 에 마커 블록으로 설치 |
 | `/mak:teardown` | 설치된 마커 블록 제거 (플러그인 삭제 전 실행) |

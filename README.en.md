@@ -4,7 +4,7 @@
 >
 > 한국어 버전: [README.md](README.md)
 
-`mak` is a Claude Code plugin for reproducing the same development process in any language/stack. It ships 13 skills and 7 agents, with no dependency on a specific framework or build tool.
+`mak` is a Claude Code plugin for reproducing the same development process in any language/stack. It ships 14 skills and 7 agents, with no dependency on a specific framework or build tool.
 
 ---
 
@@ -76,7 +76,7 @@ claude plugin uninstall mak@mw-agent-kit
 
 ## 4. What's Included
 
-### Skills (13)
+### Skills (14)
 
 | Skill | Role |
 | :--- | :--- |
@@ -89,6 +89,7 @@ claude plugin uninstall mak@mw-agent-kit
 | `/mak:review-report` | Review procedure and report format (Critical/Warning/Pass/Note) |
 | `/mak:security-audit` | Project-wide security audit — OWASP Top 10:2025 + stack-specific modules, report saved to `docs/security/` (never modifies code) |
 | `/mak:doc-audit` | Doc-to-doc consistency audit + verification of code paths/symbols cited in documents |
+| `/mak:test-audit` | Existing-test audit — reports duplicate, low-value, misplaced, stale, flaky, heavy tests and gaps with evidence and proposes cleanup (on explicit request; never runs or edits tests) |
 | `/mak:commit` | Work wrap-up commit — gates, commit, at-a-glance result report. Other git ops (push, …) only on explicit request |
 | `/mak:setup` | Install the common rules (workflow grades, principle mapping, delegation rules) into `~/.claude/CLAUDE.md` as a marker block |
 | `/mak:teardown` | Remove the installed marker block (run before uninstalling) |

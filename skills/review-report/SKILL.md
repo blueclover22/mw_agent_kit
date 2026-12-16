@@ -41,6 +41,7 @@ Classify the following as 🟡 Warning when found:
 
 - Unrequested features / excessive abstraction / speculative flexibility or configuration (Simplicity)
 - Error handling or validation for impossible scenarios (Simplicity)
+- Tests that guard no changed behavior, duplicate an existing test, or sit outside the project's test structure (Simplicity; criteria: `mak:test-audit` §Checklist)
 - Unrequested "improvement" of adjacent code/comments/formatting (Precise Changes)
 - Unrequested refactoring of working code (Precise Changes)
 - Changed lines not directly connected to the user's request (Precise Changes)
@@ -60,6 +61,7 @@ Pre-existing unused code (outside this review's scope) goes to 📝 Note and is 
 - If the verification results could not be confirmed directly, state "could not run directly — based on coder's report"
 - Distinguish "no issues" from "could not verify"
 - For a project-wide security audit rather than a change review, use `mak:security-audit`
+- When test problems reach beyond this change (duplicates or stale tests in surrounding code), record a 📝 Note recommending `mak:test-audit`
 - After a slice/stage completion review, hand off to `mak:doc-audit` to check whether other documents referencing this change still hold
 
 If there are no issues, close concisely with "✅ All checks passed".

@@ -11,7 +11,7 @@ Conduct the conversation and all user-facing output in the user's language (or t
 
 ## Sizing criteria (entry judgement)
 
-Enter for behavior changes spanning multiple files/modules, new features/components, architecture decisions, or suspected impact on data models, dependencies, security, or migration. When the boundary is unclear, judge by impact: roughly single-file/few-lines with no change to public interfaces, data shapes, or dependencies → Trivial / Small (do not enter); spanning 2+ files/modules or changing interfaces, data models, dependencies, or security → Standard or above (enter).
+Judge by impact: single-file/few-lines with no change to public interfaces, data shapes, or dependencies → Trivial / Small (do not enter); 2+ files/modules, or changes to interfaces, data models, dependencies, security, or migration → Standard or above (enter).
 
 ### Route to a different skill when
 
@@ -28,13 +28,7 @@ Write nothing — no file creation, modification, or deletion — until the user
 
 ### 1. Explore project context
 
-Before asking questions:
-
-- `README.md` for project overview, setup, purpose
-- `CLAUDE.md` (or `AGENTS.md`, `GEMINI.md`) for project rules and agent definitions
-- `docs/` and the project's design-doc path for existing architecture decisions
-- Recent git commits for current direction
-- Existing patterns related to the request
+Before asking questions, read the project rules (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`), README, `docs/` and existing design docs, recent commits, and the code patterns the request touches.
 
 ### 2. Clarifying questions
 
@@ -70,10 +64,12 @@ Before moving to design, convert the request into measurable success criteria.
 
 | Vague request | Verifiable goal |
 | :--- | :--- |
-| "Add validation" | Write and pass tests for invalid inputs |
-| "Fix the bug" | Write a test reproducing the bug and make it pass |
+| "Add validation" | Tests for invalid inputs pass — add only the cases existing tests do not cover |
+| "Fix the bug" | A test reproducing the bug fails before the fix and passes after — in the existing test file for that module |
 | "Refactor X" | Identical tests pass before and after |
 | "Make the slow screen fast" | Specify measurement point, method, and target (e.g. initial render < 200ms) |
+
+Tests follow the Simplicity principle: when existing tests already cover the behavior, running them is the verification; add a test only for changed behavior they miss, placed per the project's existing test structure (criteria: `mak:test-audit` §Checklist).
 
 **Multi-step plan**: if the work has 2+ steps, produce:
 
@@ -102,15 +98,7 @@ Runs only after §6 design approval. Save it with meta `Status: approved`. This 
 
 ### 8. Self-review
 
-After writing the design doc in §7, check:
-
-- **Incomplete items** — any "TBD", "TODO", unclear requirements? Items needing user decisions get confirmed in the main thread; only genuinely technical uncertainty goes to §Assumptions/Unreviewed.
-- **Consistency** — do sections contradict each other?
-- **Scope** — focused on a single implementation cycle?
-- **Ambiguity** — any requirement readable two ways? Pick one and make it explicit.
-- **Simplicity** — unrequested features / speculative flexibility / impossible-scenario error handling / excessive abstraction? Remove them.
-- **Precise changes** — does every §4 scope item connect directly to the user's request? Split out anything that doesn't.
-- **Verifiability** — does §5.0 contain measurable success criteria or a `Step → verify` table?
+After writing the design doc in §7, run the `mak:design-doc-template` §Quality Checklist on it. Open items that need a user decision are confirmed in the main thread; only genuinely technical uncertainty goes to §7 Assumptions. Remove anything that fails Simplicity or Precise Changes.
 
 Fix immediately. No re-review needed.
 
@@ -124,39 +112,15 @@ State the saved path and move to §10 without waiting for a second approval. The
 
 ### 10. Handoff to next stage
 
-```
-1. Design approved at §6 — never move on without it
-   - The doc was written once in §7, do not rewrite it
+Only after §6 approval; the doc written once in §7 is never rewritten.
 
-2. Delegate implementation to coder after approval
-   - If the mak:coder agent is available:
-       → delegate to mak:coder (pass the approved design doc path)
-       → for a large design with several independent steps, delegate step by
-         step so each step starts in a fresh context
-   - Otherwise:
-       → implement directly (the design doc is the SSOT for scope)
-
-3. Verify each step before any review handoff
-   - If implementation was delegated to mak:coder:
-       → coder runs mak:verify-checklist itself; confirm its reported results
-   - Otherwise:
-       → verify each step against its §5.0 verify criterion (run
-         mak:verify-checklist when the project declares verification commands),
-         and update that step's Status cell once it passes
-         (per the mak:design-doc-template §5.0 status-column rule)
-
-4. Delegate review on major-stage completion
-   - If the mak:reviewer agent is available:
-       → delegate to mak:reviewer (pass review scope and design doc path)
-   - Otherwise:
-       → self-review by applying the mak:review-report checklist directly
-
-5. Delegate doc sync when needed
-   - If the mak:doc-editor agent is available:
-       → delegate to mak:doc-editor (pass the list of documents to sync)
-   - Otherwise:
-       → update documents directly
-```
+| # | Stage | If the agent is in the available agent list | Otherwise |
+| :- | :--- | :--- | :--- |
+| 1 | Implement | `mak:coder` with the design doc path — a large design with independent steps goes step by step, each in a fresh context | Implement directly (the design doc is the SSOT for scope) |
+| 2 | Verify each step | `mak:coder` runs `mak:verify-checklist` itself; confirm its reported results | Verify each step against its §5.0 criterion (`mak:verify-checklist` when commands are declared) and update its Status cell (per the `mak:design-doc-template` §5.0 status-column rule) |
+| 3 | Review on major-stage completion | `mak:reviewer` with the review scope and design doc path | Apply the `mak:review-report` checklist directly |
+| 4 | Doc sync when needed | `mak:doc-editor` with the documents to sync | Update documents directly |
+| 5 | **Report to the user after every delegation** | Subagent reports are not visible to the user — summarize what they need to judge, not the raw report (cite its path if saved). After `mak:coder`: changed files, verification results (✅ / ❌ / ⏭ not run), out-of-scope findings, any failure or escalation. After `mak:reviewer`: 🔴 / 🟡 items, decisions the user must make, recurrence-guard proposals (ask whether to apply them) | — |
 
 The design doc is the source of truth. All subsequent agents (or direct work) operate against it.
 

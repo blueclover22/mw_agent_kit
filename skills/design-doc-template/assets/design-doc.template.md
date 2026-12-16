@@ -55,20 +55,14 @@
 
 ## 4. Scope of Changes
 
-### 4.1 Modified files
+### 4.1 Changed files
 
 | #   | File            | Change type | Content               |
 | :-- | :-------------- | :---------- | :-------------------- |
 | 1   | `{{file path}}` | modify      | {{summary of change}} |
-| 2   | `{{file path}}` | modify      | {{summary of change}} |
+| 2   | `{{file path}}` | create      | {{the file's purpose}} |
 
-### 4.2 New files
-
-| #   | File            | Content                             |
-| :-- | :-------------- | :---------------------------------- |
-| 1   | `{{file path}}` | {{summary of the file's purpose}}   |
-
-### 4.3 Explicitly not modified
+### 4.2 Explicitly not modified
 
 - `{{file path}}` — {{reason it is not modified}}
 
@@ -90,6 +84,14 @@
 
 Run the project's build, type-check, lint, and test commands in order.  
 (For the exact commands, follow the verification procedure in the project's CLAUDE.md or README.)
+
+Tests to add or change — only for changed behavior existing tests miss, placed per the project's test structure:
+
+| Test | Location | Behavior it guards |
+| :--- | :--- | :--- |
+| {{test name}} | {{existing test file}} | {{changed behavior}} |
+
+<!-- If none: "None — covered by <existing tests>" -->
 
 ### 5.2 Manual verification (scenarios)
 

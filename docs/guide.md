@@ -1,6 +1,6 @@
 # mak 사용 가이드
 
-> 대상: `mak` 플러그인의 skill 13종 + agent 7종 + `/mak:setup` 이 설치하는 공통 Workflow 규칙
+> 대상: `mak` 플러그인의 skill 14종 + agent 7종 + `/mak:setup` 이 설치하는 공통 Workflow 규칙
 > 목적: 어떤 프로젝트에서도 일관된 "발산 → 착수/아키텍처 자문 → 설계 → 구현 → 검증 → 리뷰 → 커밋" 흐름 재현, 그리고 프로젝트 전체 방향을 다루는 로드맵 축 지원
 >
 > English version: [guide.en.md](guide.en.md)
@@ -28,9 +28,10 @@
 | `mak:dev-resume` | 다음 작업 자체가 미정인 재진입점. 문서(로드맵 상태·설계 문서 Status·최근 커밋)에서 진행 상황·문제점·다음 한 걸음을 근거와 함께 도출. 이름 호출 전용, 진단·보고·라우팅만, 파일 수정 금지 |
 | `mak:design-doc-template` | 설계 문서의 §1~§8 섹션 구성, §5.0 Step → verify 표, 옵션 비교 표, 추정 표기, 품질 체크리스트, **저장 경로 규칙 SSOT(기본 `.claude/mak/plan/`)** 제공 |
 | `mak:verify-checklist` | 구현 완료 후 빌드→린트→테스트→포맷(변경 파일만)→수동 시나리오 순 검증. 보고 직전 자가 질의 + "사전 정의 성공 기준 vs 결과" 표 |
-| `mak:review-report` | 리뷰 절차와 보고서 형식의 SSOT. 🔴 Critical / 🟡 Warning / 🟢 Pass / 📝 메모 분류, Warning 세부 점검 6종 |
+| `mak:review-report` | 리뷰 절차와 보고서 형식의 SSOT. 🔴 Critical / 🟡 Warning / 🟢 Pass / 📝 메모 분류, Warning 세부 점검 7종 |
 | `mak:security-audit` | 프로젝트·모듈 전체 보안 점검. 스택 감지 → OWASP Top 10:2025 + 조건부 모듈(비밀값·의존성·IaC/컨테이너·API Top 10:2023·LLM Top 10:2025) → 설치된 스캐너만 읽기 전용 실행 → 심각도·확신도 분류 → 보고서 저장(기본 `docs/security/`). 변경분 리뷰는 `mak:review-report` 소관. 보고만 하고 코드는 수정하지 않음 |
 | `mak:doc-audit` | 문서 ↔ 문서 정합성 감사 + 문서가 인용한 코드 경로·심볼의 실재성 대조. `mak:review-report` 는 설계서 하나와 구현을 대조할 뿐, 그 슬라이스를 참조하는 다른 문서들이 여전히 유효한지는 보지 않음 — 그 빈칸 담당. 슬라이스·phase 완료 직후 / phase 전환 / 미완료 세션 인계 전 호출. 보고만 하고 문서는 수정하지 않음 |
+| `mak:test-audit` | 기존 테스트 코드 점검. 진입점(지정·변경 모듈)의 테스트를 추적해 중복·가치 낮음·구조 이탈·방치·불안정 신호·자원 과다·공백 7항목을 `mak:review-report` 등급으로 보고하고, 항목별 정리안(유지·병합·삭제·이동·보강)을 근거와 함께 제안. 테스트 상세 판정 기준의 SSOT. 명시 요청 시에만 호출, 테스트 실행·수정 금지 |
 | `mak:commit` | 작업 마무리 커밋. 사전 게이트(검증 수행 확인·변경 라인=요청 직결·잡파일/시크릿 스캔) → 저장소 컨벤션에 맞는 메시지로 커밋 → 변경 내용 한눈 보고. skill 실행 자체가 명시적 커밋 요청으로 간주되며, push·amend·rebase 등 기타 git 명령은 사용자가 명시 요청할 때만 수행 |
 | `mak:setup` / `mak:teardown` | 공통 규칙을 `~/.claude/CLAUDE.md` 마커 블록으로 설치 / 제거 |
 | `mak:reverse-engineering` | 문서 세트(핵심 7종 + `domains/`·`processes/`)를 프로젝트 `docs/` 로 복사하고 코드 분석으로 채움 |
@@ -55,7 +56,7 @@
 | 원칙 | 핵심 행동 | 강제 게이트 |
 | :--- | :--- | :--- |
 | **코딩하기 전에 생각하기** | 가정 명시("추정") · 다중 해석 모두 제시 · 더 단순한 대안 제안/반박 · 이해 안 되면 멈춤·질문 | mak:brainstorming §Procedure 3·5, mak:dev-kickoff §2·§3·§4, mak:planner Brief, mak:design-doc-template §Quality Checklist |
-| **단순함이 최우선** | 미요청 기능·추측성 유연성·발생 불가 오류 처리 금지 · 단순한 대안 포함 | mak:dev-kickoff §3·§4·§8, mak:planner Brief, mak:design-doc-template §Quality Checklist, mak:verify-checklist §Self-Check, mak:review-report §Warning |
+| **단순함이 최우선** | 미요청 기능·추측성 유연성·발생 불가 오류 처리 금지 · 단순한 대안 포함 · 테스트는 바뀐 동작을 지키는 최소한만, 기존 구조에 맞춰 | mak:dev-kickoff §3·§4·§8, mak:planner Brief, mak:design-doc-template §Quality Checklist, mak:verify-checklist §Self-Check, mak:review-report §Warning |
 | **정밀한 수정** | 범위 밖 파일 금지 · 단일 목적 · 인접 코드 개선 금지 · 기존 스타일 일치 · 변경 라인=요청 직결 | mak:dev-kickoff §8, mak:verify-checklist §Self-Check, mak:review-report §Warning, mak:coder agent |
 | **목표 중심적 실행** | 검증 가능한 목표로 전환 · `Step → verify: check` 계획 · 변경 후 검증 · 동작 확인 후 보고 | mak:dev-kickoff §5·§10, mak:design-doc-template §5.0, mak:verify-checklist §Self-Check·§Report Format |
 
@@ -168,7 +169,7 @@ claude plugin install mak@mw-agent-kit
 | `mak:researcher` 사용 가능 | 외부 자료 조사와 조사 문서 집필을 위임. 저장 경로는 메인이 정해 넘기고, 대상 프로젝트에 조사 규칙이 있으면 그 규칙이 우선한다. 요구사항 확인·저장 위치 승인·검증 판정·사용자 보고는 메인이 수행 |
 | agent 위임 불가 환경 | 해당 skill 의 절차를 메인이 직접 수행 — skill 내부 자가 점검 게이트가 코딩 원칙(§2.2)을 강제 |
 
-**위임 원칙**: 대화가 필요한 단계(요구사항 수렴·옵션 승인·설계 게이트)는 메인 스레드가 직접 수행한다(subagent 는 사용자와 대화 불가). Standard 이상은 설계 승인 없이 `mak:coder` 를 호출하지 않는다. `mak:reviewer` 는 "확인해줘" 같은 일반 단어에는 자동 호출하지 않는다.
+**위임 원칙**: 대화가 필요한 단계(요구사항 수렴·옵션 승인·설계 게이트)는 메인 스레드가 직접 수행한다(subagent 는 사용자와 대화 불가). Standard 이상은 설계 승인 없이 `mak:coder` 를 호출하지 않는다. `mak:reviewer` 는 "확인해줘" 같은 일반 단어에는 자동 호출하지 않는다. subagent 의 보고는 사용자에게 보이지 않으므로, 메인 스레드가 위임이 끝날 때마다 결과를 정리해 사용자에게 보고한다.
 
 **병렬 위임**: 조사 전용 위임은 **조사 범위**가, 쓰기 위임(`mak:coder`·`mak:doc-editor`·`mak:analyzer`·`mak:researcher`)은 **쓰기 대상**이 겹치지 않을 때만 동시에 호출하고, 결과 취합은 언제나 메인이 한다. 세부 조건의 SSOT 는 `/mak:setup` 이 설치하는 블록의 mak 위임 규칙이다.
 

@@ -64,10 +64,10 @@ report "snippet mirror mismatch" "$(
 )"
 # Bytes, not characters: Korean takes half the characters of English for the same rules,
 # so a character limit would bind only the English file.
-report "snippet over 6000 bytes" "$(
+report "snippet over 6200 bytes" "$(
   for f in "$snippet_ko" "$snippet_en"; do
     n=$(wc -c < "$f")
-    [ "$n" -le 6000 ] || echo "$f: $n bytes"
+    [ "$n" -le 6200 ] || echo "$f: $n bytes"
   done
 )"
 

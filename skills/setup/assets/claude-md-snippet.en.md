@@ -24,7 +24,7 @@
 | Principle | Core behaviors |
 | :--- | :--- |
 | **Think before coding** | Mark assumptions ("Assumption") · present all interpretations · propose/push back with simpler alternatives · stop and ask when confused |
-| **Simplicity first** | No unrequested features, speculative flexibility, or impossible-scenario error handling · include simpler alternatives |
+| **Simplicity first** | No unrequested features, speculative flexibility, or impossible-scenario error handling · include simpler alternatives · tests: only the minimum guarding the changed behavior, in the existing test structure |
 | **Precise changes** | No out-of-scope files · single purpose per change · no adjacent "improvements" · match existing style · every changed line ties to the request |
 | **Goal-driven execution** | Convert to verifiable goals · `Step → verify: check` plans · verify after changes · confirm behavior before reporting |
 
@@ -52,7 +52,8 @@ The user who installed this block has **pre-approved subagent delegation** in th
 - Development cycle — `mak:brainstorming` → `mak:dev-kickoff` → `mak:design-doc-template` → implement → `mak:verify-checklist` → `mak:review-report`
 - `mak:commit` runs only on explicit user request
 - Conversation stages (requirements, option approval, design gates) and design-doc/roadmap writing are main-thread work
+- A subagent's report is not visible to the user — after every delegation the main thread summarizes the result for the user in the user's language, and never ends the turn without relaying it
 - Investigation-only delegations (`mak:planner`, `mak:reviewer`, `mak:auditor`) run concurrently when scopes are disjoint; concurrent ones get no verification commands
-- Writing delegations (`mak:coder`, `mak:doc-editor`, `mak:analyzer`, `mak:researcher`) run in parallel only on disjoint write targets; the main thread then updates §5.0 Status, verifies, and merges
+- Writing delegations (`mak:coder`, `mak:doc-editor`, `mak:analyzer`, `mak:researcher`) run in parallel only on disjoint write targets; the main thread then updates §5.0 Status, verifies, and merges. Parallel delegations run scoped tests only; the main thread runs the full build/tests once at the end
 
 <!-- mak:end -->
