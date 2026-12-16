@@ -31,7 +31,7 @@ Report template: `${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-repor
 | Grade | Criteria | Action |
 | :--- | :--- | :--- |
 | 🔴 Critical | Build failure, type error, test failure, security vulnerability, implementation that contradicts the approved design's behavior or breaks a data contract | Must fix, then re-review |
-| 🟡 Warning | Code-quality issues, naming inconsistency, unnecessary changes, incomplete features | Fix recommended; prioritize and decide |
+| 🟡 Warning | Code-quality issues, naming inconsistency, unnecessary changes, incomplete features | Fix recommended; the main thread prioritizes, the user decides items marked User decision |
 | 🟢 Pass | Implemented as designed; verification passed | Nothing notable |
 | 📝 Note | Potential issues found outside **this review's** scope; future improvement ideas | Do not fix; record as separate issues |
 
@@ -51,7 +51,7 @@ Pre-existing unused code (outside this review's scope) goes to 📝 Note and is 
 
 ## Report Format
 
-`${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-report.template.md` is the single source of truth for the report format. Fill in each section of the template as-is. State at the top of the output: "This report follows the `mak:review-report` skill format."
+`${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-report.template.md` is the single source of truth for the report format. Fill in each section of the template as-is — keep its grades, the R# / G# IDs, and the closing "For the main thread" section verbatim, since the main thread relays the report from them. State at the top of the output: "This report follows the `mak:review-report` skill format."
 
 ## Cautions
 

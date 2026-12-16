@@ -34,10 +34,12 @@
 <!-- Build failure, type error, test failure, security vulnerability, implementation that contradicts the approved design's behavior or breaks a data contract -->
 <!-- Merely unfinished or unrequested work is Warning, not Critical -->
 <!-- If none: "None" -->
+<!-- Critical and Warning items share one continuous ID sequence (R1, R2, ...): Critical first, then Warning continues the numbering. Notes and Pass get no ID -->
 
-- **[`{{file name}}:{{line}}`]** {{problem description}}
+- **R1** **[`{{file name}}:{{line}}`]** {{problem description}}
   - Cause: {{cause}}
   - Recommended fix: {{fix direction}}
+  - User decision: {{none / what the user must choose and why — e.g. a trade-off, scope or design change}}
 
 #### 🟡 Warning
 
@@ -45,9 +47,10 @@
 <!-- Simplicity violations / Precise Changes violations also go here -->
 <!-- If none: "None" -->
 
-- **[`{{file name}}:{{line}}`]** {{problem description}}
+- **R{{n}}** **[`{{file name}}:{{line}}`]** {{problem description}}
   - Category: {{Simplicity / Precise Changes / other quality}}
   - Recommended fix: {{fix direction}}
+  - User decision: {{none / what the user must choose and why — e.g. a trade-off, scope or design change}}
 
 #### 🟢 Pass
 
@@ -70,7 +73,9 @@
 <!-- Prefer deterministic guards (lint rule / test / hook); a CLAUDE.md line only when none can catch it -->
 <!-- Proposals only — not applied by the reviewer. If none: "None" -->
 
-- **[{{lint rule / test / hook / CLAUDE.md line}}]** {{what it catches}} — {{where it goes}} (from: {{issue reference}})
+<!-- Number guards G1, G2, G3 in order; each `from:` names an existing R# -->
+
+- **G{{n}}** **[{{lint rule / test / hook / CLAUDE.md line}}]** {{what it catches}} — {{where it goes}} (from: {{R#}})
 
 ---
 
@@ -82,9 +87,19 @@
 
 {{If fixes are needed}}:
 
-`⚠️ {{N}} fixes needed — re-delegation to coder recommended`
+`⚠️ {{N}} fixes needed — re-delegation to mak:coder recommended`
 
 Items requiring fixes:
 
-1. {{summary of Critical/Warning issue}}
-2. {{summary of Critical/Warning issue}}
+1. {{R#}} — {{summary}}
+2. {{R#}} — {{summary}}
+
+---
+
+### For the main thread
+
+Relay this report to the user in three parts — drop none. If there is no R# or G#, relay the ✅ conclusion only:
+
+1. **Findings** — each R# in two labeled parts: the reviewer's verdict (grade, finding, recommendation), then your disposition — accept / reject / defer with the reason, plus the action taken or planned. For an item whose User decision is not "none", the disposition is "defer to the user" and its fix waits for that choice. Restating the verdict is not a disposition; never change a reviewer grade silently
+2. **User decisions** — every item whose User decision is not "none", left for the user to decide
+3. **Recurrence guards** — every G# as its own item, asking whether to apply it

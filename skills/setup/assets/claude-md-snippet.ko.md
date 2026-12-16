@@ -52,7 +52,7 @@
 - 개발 주기 — `mak:brainstorming` → `mak:dev-kickoff` → `mak:design-doc-template` → 구현 → `mak:verify-checklist` → `mak:review-report`
 - `mak:commit` 은 사용자 명시 요청 시에만 진입한다
 - 대화 단계(요구사항·옵션 승인·설계 게이트)와 설계 문서·로드맵 집필은 메인 스레드가 한다
-- subagent 보고는 사용자에게 안 보인다 — 메인은 위임마다 결과를 사용자 언어로 정리해 보고하고, 전달 없이 턴을 끝내지 않는다
+- subagent 보고는 사용자에게 안 보인다 — 메인은 위임마다 결과를 정리해 보고하고(리뷰는 R# 별 판정과 메인 판단을 구분), 전달 없이 턴을 끝내지 않는다
 - 조사 전용 위임(`mak:planner`·`mak:reviewer`·`mak:auditor`)은 범위가 겹치지 않으면 동시에 호출하고, 동시 호출에는 검증 명령을 맡기지 않는다
 - 쓰기 위임(`mak:coder`·`mak:doc-editor`·`mak:analyzer`·`mak:researcher`)은 쓰기 대상이 겹치지 않을 때만 병렬로 돌리고, 그때 §5.0 Status 갱신·검증·취합은 메인이 맡는다. 병렬 위임은 범위 테스트만, 전체 빌드·테스트는 메인이 마지막에 1회
 
