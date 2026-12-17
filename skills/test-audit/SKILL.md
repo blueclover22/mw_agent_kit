@@ -33,7 +33,7 @@ Audit only what exists; silently skip what doesn't.
 | Test conventions | `docs/06.build-ops.md` §5 when present, else `CLAUDE.md` / README |
 | Coverage | an existing coverage report, read only — never generate one |
 
-If no test-convention document exists, infer the structure from the existing tests and state that in the report.
+If no test-convention document exists, infer the structure from the existing tests and state that in the report. This Test conventions rule is the kit's source for "the project's test structure" — other skills point here.
 
 ## Scope Rule
 
@@ -52,8 +52,8 @@ Fixed entry points — never scan everything, unless the user explicitly asks fo
 | 3 | **Misplaced** | Location, layer, or naming departs from the project's test structure (e.g. an integration test among unit tests) |
 | 4 | **Stale** | Skipped/ignored with no reason or issue link, or targets code that no longer exists |
 | 5 | **Flaky signals** | Depends on sleep/time, execution order, shared state, or live network |
-| 6 | **Heavy** | Needlessly expensive to build or run — real I/O where a unit test suffices, one test binary per file where they could share one (Rust `tests/*.rs`) |
-| 7 | **Gap** | A changed or critical behavior no test guards — propose a test only here, with its location in the existing structure |
+| 6 | **Heavy** | Needlessly expensive to build, link, or run — real I/O where a unit test suffices, a new test binary where an existing one could hold the test (each binary links the code under test and its deps again, e.g. Rust `tests/*.rs`, Go one per package) |
+| 7 | **Gap** | A changed or critical behavior no test guards, e.g. a cross-module path guarded only by mocked unit tests with no integration test — propose a test only here, with its location in the existing structure |
 
 ## Report
 

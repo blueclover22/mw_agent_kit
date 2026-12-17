@@ -21,7 +21,7 @@ Include:
 - Risks — security, data, migration, operations, regression
 - Decisions needed — questions the user must confirm, with recommended judgement rationale
 - Expected scope of changes — files, modules, documents
-- Verification strategy — the project's declared verification commands (build / type check / lint / tests / manual scenarios where they apply)
+- Verification strategy — the project's declared verification commands (build / type check / lint / tests per layer — unit / integration / e2e — / manual scenarios where they apply)
 
 ## Principles
 

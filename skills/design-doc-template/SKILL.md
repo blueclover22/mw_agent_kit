@@ -71,7 +71,7 @@ Self-check after writing:
 - [ ] No unrequested features / speculative flexibility or configuration / impossible-scenario error handling / excessive abstraction?
 - [ ] Every file/line in §4 directly connected to the user's request?
 - [ ] §5.0 contains a measurable success criterion or `Step → verify` table?
-- [ ] Does each test in §5.1 guard a changed behavior existing tests miss, in the existing test structure (or does §5.1 say "None — covered by …")? (criteria: `mak:test-audit` §Checklist)
+- [ ] Does each test in §5.1 guard a changed behavior existing tests miss, in the existing test structure at a fitting layer, with any new layer/harness/test binary listed under Decisions Needed (or does §5.1 say "None — covered by …")? (criteria: `mak:test-audit` §Checklist)
 
 ## References
 

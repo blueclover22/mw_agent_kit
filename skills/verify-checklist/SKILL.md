@@ -13,21 +13,26 @@ When this skill applies (see description), verify in the order below before repo
 
 > **Priority rule**: if the project declares verification commands — a CLAUDE.md/README §Verification Commands section, package/task-runner scripts, or similar; an actually declared run command, not merely a config file's existence — use those first. The order and example commands below are defaults.
 
+### Resource use (① and ③)
+
+Keep memory use minimal in builds and tests alike:
+
+- **Limit concurrency when builds or tests are heavy** — e.g. `CARGO_BUILD_JOBS=<n>` / `-j <n>`, `-- --test-threads=<n>`, jest `--maxWorkers=<n>`
+- **Resource settings are project config** — the link step and the number of test binaries drive memory spikes (Rust: `debug = "line-tables-only"`, `split-debuginfo`, `lld`/`mold`, or `rust-lld` in place of MSVC `link.exe` on Windows); propose the change to the user, never edit build config yourself
+
 ### ① Build / Type Check
 
-Catch compile and type errors first. If this step fails, later steps are meaningless. e.g. `pnpm tsc --noEmit`, `cargo build`, `go build ./...`, `mvn compile`.
+Catch compile and type errors first. If this step fails, later steps are meaningless. Prefer checks that do not link or emit binaries — linking is the memory-heavy part and is not needed to catch type errors. e.g. `pnpm tsc --noEmit`, `cargo check`, `go vet ./...`, `mvn compile`.
 
 ### ② Lint
 
 Check code style and static-analysis errors. e.g. `pnpm lint`, `cargo clippy`, `golangci-lint run`.
 
-### ③ Unit Tests
+### ③ Tests
 
-Confirm the changed logic does not break existing contracts. Keep memory use minimal:
+Confirm the changed logic does not break existing contracts. Run each test layer the project declares (unit / integration / e2e; structure source per `mak:test-audit` §Audit Surface). See Resource use above:
 
-- **Scope first** — run the tests for the changed code, e.g. `cargo test -p <crate> <filter>`, `pnpm vitest related <files>`, `go test ./<pkg>/...`, `mvn test -pl <module>`. Run the full suite once, before a Standard-or-above stage goes to review — in a parallel delegation the main thread runs it, each delegation runs only its scoped tests
-- **Limit concurrency when builds or tests are heavy** — e.g. `CARGO_BUILD_JOBS=<n>` / `-j <n>`, `-- --test-threads=<n>`, jest `--maxWorkers=<n>`
-- **Resource settings are project config** — for link-time memory spikes (Rust: `debug = "line-tables-only"`, `split-debuginfo`, `lld`/`mold`), propose the change to the user; never edit build config yourself
+- **Scope first** — narrow by build/link target, not only by name filter (a name filter still compiles and links every test binary of the package), e.g. `cargo test -p <crate> --lib` / `--test <name>`, `pnpm vitest related <files>`, `go test ./<pkg>`, `mvn test -pl <module>`. Run the full suite, integration layer included, once before a Standard-or-above stage goes to review — in a parallel delegation the main thread runs it, each delegation runs only its scoped tests. Report a layer not run as ⏭ with the reason
 
 ### ④ Format
 
@@ -53,8 +58,9 @@ Numbers name the **check type**, not a row position. A project command that matc
 | ③ Test failures | Analyze the failing case and message; decide whether the implementation or the test is wrong, then fix |
 | ④ Format errors | Run the format command, inspect changed files; report any unintended changes |
 | ⑤ Manual scenario | Record the deviation concretely, fix, re-verify |
+| Out of memory / killed linker (`signal 9`, `Killed`, `LNK1102`) | Not a code defect — spend no fix attempts on it. Re-run once with lower parallelism (`-j` / jobs / threads); if it still fails, stop and report with a resource-setting proposal (per Resource use) |
 
-**Retry limit**: if the same check still fails after 2 fix attempts, stop fixing and report the failure, the fixes tried, and your hypothesis.
+**Retry limit**: if the same check still fails after 2 fix attempts (an out-of-memory failure does not count toward it), stop fixing and report the failure, the fixes tried, and your hypothesis.
 
 ---
 
@@ -91,13 +97,13 @@ Ask yourself the following before writing the verification report. Clean up simp
 - [ ] Did any unrequested "improvement" of adjacent code/comments/formatting slip in? (Precise Changes)
 - [ ] Are all unused imports/variables/functions introduced by your change cleaned up? (Precise Changes)
 - [ ] Were unrequested features / speculative flexibility / impossible-scenario error handling added? (Simplicity)
-- [ ] Does each test you added guard a changed behavior existing tests miss, without duplicating one, placed per the existing test structure? (Simplicity; criteria: `mak:test-audit` §Checklist)
+- [ ] Does each test you added guard a changed behavior existing tests miss, without duplicating one, placed per the existing test structure, at the layer that fits the behavior, without adding a new test binary or harness where an existing one fits? (Simplicity; criteria: `mak:test-audit` §Checklist)
 - [ ] Are all items in the design doc §5.0 success criteria or `Step → verify` table actually met? (Goal-driven)
 - [ ] For each step whose verify criterion just passed, was its §5.0 `Status` cell updated (by the main thread in a parallel run)? (Goal-driven)
 
 ## Report Format
 
-After verification, report in this format (render headings in the user's language). The first table records **every check that applies and whether it ran** — when the project declares its own verification commands (§Verification Order priority rule), report those in place of the default rows. Drop a row only when that check does not exist for this project.
+After verification, report in this format (render headings in the user's language). The first table records **every check that applies and whether it ran** — when the project declares its own verification commands (§Verification Order priority rule), report those in place of the default rows. Drop a row only when that check does not exist for this project (e.g. a layer the project does not declare). Include any applied resource limits (jobs/threads) in the Command cell.
 
 ```
 ## Verification Results
@@ -106,7 +112,7 @@ After verification, report in this format (render headings in the user's languag
 | :--- | :--- | :--- |
 | ① Build/type check | `<command run>` | ✅ pass / ❌ fail / ⏭ not run |
 | ② Lint | `<command run>` | ✅ pass / ❌ fail / ⏭ not run |
-| ③ Unit tests | `<command run>` | ✅ pass / ❌ fail / ⏭ not run |
+| ③ Tests — <layer> (one row per declared layer) | `<command run>` | ✅ pass / ❌ fail / ⏭ not run |
 | ④ Format | `<command run>` | ✅ pass / ⏭ skipped |
 | ⑤ Manual scenario | — | ✅ confirmed / ⚠️ not verifiable |
 

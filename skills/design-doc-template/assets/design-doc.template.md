@@ -87,9 +87,9 @@ Run the project's build, type-check, lint, and test commands in order.
 
 Tests to add or change — only for changed behavior existing tests miss, placed per the project's test structure:
 
-| Test | Location | Behavior it guards |
-| :--- | :--- | :--- |
-| {{test name}} | {{existing test file}} | {{changed behavior}} |
+| Test | Layer | Location | Behavior it guards |
+| :--- | :--- | :--- | :--- |
+| {{test name}} | {{unit / integration / e2e}} | {{existing test file}} | {{changed behavior}} |
 
 <!-- If none: "None — covered by <existing tests>" -->
 

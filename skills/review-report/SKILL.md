@@ -41,7 +41,7 @@ Classify the following as 🟡 Warning when found:
 
 - Unrequested features / excessive abstraction / speculative flexibility or configuration (Simplicity)
 - Error handling or validation for impossible scenarios (Simplicity)
-- Tests that guard no changed behavior, duplicate an existing test, or sit outside the project's test structure (Simplicity; criteria: `mak:test-audit` §Checklist)
+- Tests that guard no changed behavior, duplicate an existing test, sit outside the project's test structure, or needlessly add a test binary or real I/O (Heavy) (Simplicity; criteria: `mak:test-audit` §Checklist)
 - Unrequested "improvement" of adjacent code/comments/formatting (Precise Changes)
 - Unrequested refactoring of working code (Precise Changes)
 - Changed lines not directly connected to the user's request (Precise Changes)

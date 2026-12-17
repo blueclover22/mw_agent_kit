@@ -69,7 +69,7 @@ Before moving to design, convert the request into measurable success criteria.
 | "Refactor X" | Identical tests pass before and after |
 | "Make the slow screen fast" | Specify measurement point, method, and target (e.g. initial render < 200ms) |
 
-Tests follow the Simplicity principle: when existing tests already cover the behavior, running them is the verification; add a test only for changed behavior they miss, placed per the project's existing test structure (criteria: `mak:test-audit` §Checklist).
+Tests follow the Simplicity principle: when existing tests already cover the behavior, running them is the verification; add a test only for changed behavior they miss, placed per the project's existing test structure (source: `mak:test-audit` §Audit Surface; criteria: `mak:test-audit` §Checklist). Pick the layer that fits the behavior — behavior crossing module boundaries belongs in the integration layer. If the needed layer, shared harness/fixture, or a new test binary does not exist yet, do not create it ad hoc — list it under the design doc's Decisions Needed for the user.
 
 **Multi-step plan**: if the work has 2+ steps, produce:
 
