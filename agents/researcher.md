@@ -2,6 +2,7 @@
 name: researcher
 description: Use to research a topic from external sources and write the findings as a document at a path the main thread specifies. Non-interactive; writes documents, never source code. Not for architecture consultation that returns a Brief and writes no file (mak:planner), codebase doc filling (mak:analyzer), or editing existing documents (mak:doc-editor).
 model: opus
+effort: medium
 tools: Read, Grep, Glob, WebFetch, WebSearch, Write, Edit
 ---
 

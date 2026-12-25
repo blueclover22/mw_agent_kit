@@ -30,7 +30,7 @@ Report template: `${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-repor
 
 | Grade | Criteria | Action |
 | :--- | :--- | :--- |
-| 🔴 Critical | Build failure, type error, test failure, security vulnerability, implementation that contradicts the approved design's behavior or breaks a data contract | Must fix, then re-review |
+| 🔴 Critical | Build failure, type error, test failure, security vulnerability, implementation that contradicts the approved design's behavior or breaks a data contract | Must fix, then re-review (within the round cap, §Cautions) |
 | 🟡 Warning | Code-quality issues, naming inconsistency, unnecessary changes, incomplete features | Fix recommended; the main thread prioritizes, the user decides items marked User decision |
 | 🟢 Pass | Implemented as designed; verification passed | Nothing notable |
 | 📝 Note | Potential issues found outside **this review's** scope; future improvement ideas | Do not fix; record as separate issues |
@@ -55,6 +55,7 @@ Pre-existing unused code (outside this review's scope) goes to 📝 Note and is 
 
 ## Cautions
 
+- **Round cap: 2 per stage** — the first review plus one re-review, which checks only the fixes and what they touched. The main thread keeps the count. If a Critical remains after round 2, stop and report it to the user with what was tried; a third round needs the user's request
 - The reviewer reports only and never modifies code directly
 - Record findings outside this review's scope only under 📝 Note; do not unilaterally decide to expand scope. If Critical or Warning issues exist, report to the main thread that re-delegation to `mak:coder` is needed — do not re-delegate directly
 - Never apply recurrence-guard proposals — the main thread asks the user whether to apply them

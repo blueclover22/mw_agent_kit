@@ -93,6 +93,7 @@ Never route into `mak:commit` from here. Committing requires the user's explicit
 
 Ask yourself the following before writing the verification report. Clean up simple items caused by your own change before reporting. Do not silently fix scope expansions, design mismatches, or items needing user decisions — report them to the main thread instead. The design doc referenced below is located per the `mak:design-doc-template` save-path rule, which also owns the §5.0 status-column rule.
 
+- [ ] Does the result match every explicit instruction (user request, design doc, delegation)? Fix a mismatch, or list it under Deviations in the report — never leave it unstated (Goal-driven)
 - [ ] Does every changed line connect directly to the user's request? (Precise Changes)
 - [ ] Did any unrequested "improvement" of adjacent code/comments/formatting slip in? (Precise Changes)
 - [ ] Are all unused imports/variables/functions introduced by your change cleaned up? (Precise Changes)
@@ -122,8 +123,12 @@ After verification, report in this format (render headings in the user's languag
 | :- | :--- | :--- | :--- |
 | 1 | <Step> | <verify> | ✅ met / ❌ not met |
 | 2 | <Step> | <verify> | ✅ met / ❌ not met |
+
+## Deviations / Assumptions / Unverified
+
+- <where the result differs from an instruction and why, what you assumed, what you did not run or read> — or "None"
 ```
 
 If the design doc has no `Step → verify` table, replace the second table with a one-line statement of whether the success criterion was met.
 
-When all steps pass and all criteria are met: `✅ All verification steps and success criteria passed`
+Never drop the last section: write "None" when it is empty. When all steps pass and all criteria are met: `✅ All verification steps and success criteria passed`

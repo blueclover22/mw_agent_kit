@@ -103,3 +103,5 @@ Relay this report to the user in three parts — drop none. If there is no R# or
 1. **Findings** — each R# in two labeled parts: the reviewer's verdict (grade, finding, recommendation), then your disposition — accept / reject / defer with the reason, plus the action taken or planned. For an item whose User decision is not "none", the disposition is "defer to the user" and its fix waits for that choice. Restating the verdict is not a disposition; never change a reviewer grade silently
 2. **User decisions** — every item whose User decision is not "none", left for the user to decide
 3. **Recurrence guards** — every G# as its own item, asking whether to apply it
+
+Review rounds are capped at 2 per stage (this review plus one re-review of the fixes). If a Critical remains after round 2, stop and report it to the user instead of starting another round.

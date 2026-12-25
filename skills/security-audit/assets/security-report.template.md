@@ -64,6 +64,7 @@
 
 - This is a static, LLM-assisted review of the repository. It is not a substitute for SAST/DAST tooling or a penetration test
 - {{items or modules not checked and why, scanners not run, areas excluded from scope}}
+- {{safeguard stops or model fallback seen during the run and the items affected, or "None observed"}}
 
 ---
 

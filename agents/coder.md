@@ -1,7 +1,8 @@
 ---
 name: coder
-description: Use to implement an approved Standard/Risky design doc, or a Trivial/Small fix when the user explicitly asks for delegation (no approved plan needed). Not for analysis, requirements convergence, option comparison, or planning.
+description: Use to implement an approved Standard/Risky design doc, or a Trivial/Small fix when the user explicitly asks for delegation (no approved plan needed). Records progress in the design doc's §5.0 Status cells itself, so a scope limit in the delegation must leave those cells writable (except in parallel runs). Not for analysis, requirements convergence, option comparison, or planning.
 model: sonnet
+effort: medium
 tools: Read, Edit, Write, Grep, Glob, Bash
 skills:
   - mak:verify-checklist

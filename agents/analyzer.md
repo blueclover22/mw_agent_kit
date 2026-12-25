@@ -2,6 +2,7 @@
 name: analyzer
 description: Use during mak:reverse-engineering to read source and fill the assigned copied docs/ set with observed facts, or on explicit request for a standalone codebase-analysis or code-vs-doc report. Non-interactive; writes documents, never source code. Not for design (mak:planner), code changes (mak:coder), doc polish (mak:doc-editor), or cross-document audits (mak:auditor).
 model: opus
+effort: medium
 tools: Read, Grep, Glob, Write, Edit
 ---
 

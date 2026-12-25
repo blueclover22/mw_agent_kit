@@ -2,6 +2,7 @@
 name: planner
 description: Use only when explicitly delegated architecture analysis for Standard/Risky work. Read-only — investigates assigned code/docs and returns an Architecture Brief with options, recommendation, risks, and decisions needed; never talks to users or decides for them. Do not use for Trivial/Small work or vague "analyze/design" requests.
 model: opus
+effort: medium
 tools: Read, Grep, Glob, WebFetch, WebSearch
 ---
 

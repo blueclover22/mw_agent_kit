@@ -97,17 +97,17 @@ claude plugin uninstall mak@mw-agent-kit
 
 ### Agents (7)
 
-| Agent | Model | Role |
-| :--- | :--- | :--- |
-| `mak:planner` | opus | Non-interactive architecture consultation (Architecture Brief), read-only |
-| `mak:coder` | sonnet | Implementation against an approved design |
-| `mak:reviewer` | opus | Review and report only (never modifies code) |
-| `mak:doc-editor` | haiku | Editing/syncing Markdown documents, including new ones the main thread specifies |
-| `mak:analyzer` | opus | Code analysis and doc filling — records facts only (never modifies code) |
-| `mak:auditor` | opus | `mak:doc-audit` cross-document consistency audit — report-only (never modifies documents) |
-| `mak:researcher` | opus | External-source research written out as a document at an assigned path (never modifies code) |
+| Agent | Model | Effort | Role |
+| :--- | :--- | :--- | :--- |
+| `mak:planner` | opus | medium | Non-interactive architecture consultation (Architecture Brief), read-only |
+| `mak:coder` | sonnet | medium | Implementation against an approved design |
+| `mak:reviewer` | opus | low | Review and report only (never modifies code) |
+| `mak:doc-editor` | haiku | medium | Editing/syncing Markdown documents, including new ones the main thread specifies |
+| `mak:analyzer` | opus | medium | Code analysis and doc filling — records facts only (never modifies code) |
+| `mak:auditor` | opus | medium | `mak:doc-audit` cross-document consistency audit — report-only (never modifies documents) |
+| `mak:researcher` | opus | medium | External-source research written out as a document at an assigned path (never modifies code) |
 
-> The model column shows aliases as resolved on the Anthropic API (opus = Opus 5.5, sonnet = Sonnet 5.5, haiku = Haiku 5.5, as of 2026-10) — on Bedrock / Vertex AI / Microsoft Foundry the same aliases may map to older models; see [model configuration](https://code.claude.com/docs/en/model-config).
+> The model column shows aliases as resolved on the Anthropic API (opus = Opus 5.6, sonnet = Sonnet 5.6, haiku = Haiku 5.5, as of 2026-12) — on Bedrock / Vertex AI / Microsoft Foundry the same aliases may map to older models; see [model configuration](https://code.claude.com/docs/en/model-config).
 
 ### Behavior Evals
 

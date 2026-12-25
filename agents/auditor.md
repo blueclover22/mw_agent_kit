@@ -2,6 +2,7 @@
 name: auditor
 description: Use for mak:doc-audit cross-document consistency checks across design docs, the roadmap, and permanent docs, including cited path/symbol existence. Report-only; never edits audited docs. Not for implementation review (mak:reviewer), verification (mak:verify-checklist), or code-vs-doc behavior analysis (mak:analyzer).
 model: opus
+effort: medium
 tools: Read, Grep, Glob
 skills:
   - mak:doc-audit
