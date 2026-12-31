@@ -74,7 +74,7 @@ Verification never decides the next stage on its own — report the results and 
 | All passed, Standard-or-above slice/stage complete | Hand off to `mak:review-report` (or the `mak:reviewer` agent if it is in the available agent list) |
 | All passed, other cases (work continues, or Trivial / Small done) | Return to the main thread — it decides the next step. When `mak:coder` performed the change, the main thread reads its diff before reporting |
 
-Never route into `mak:commit` from here. Committing requires the user's explicit request.
+Once the task is finished, the main thread commits it with `mak:commit` (its §When to commit decides whether to commit or ask).
 
 ---
 
@@ -85,7 +85,7 @@ Never route into `mak:commit` from here. Committing requires the user's explicit
 - `npx <command>`, `npm run <script>` — if the project uses pnpm/yarn, use that package manager
 - `node_modules/.bin/<tool>` — use package-manager scripts instead of direct paths
 - Prefer platform-independent commands (package-manager scripts, task runners) over OS-specific shell invocations (`cmd.exe /c ...`, `powershell.exe -Command ...`). When an OS-specific command is unavoidable, note both platform forms (`cp` / `Copy-Item`, etc.)
-- `git commit`, `git push` — the main thread only, and only when the user explicitly says "commit"/"push"; subagents never run them. Otherwise the user runs these directly
+- `git commit` — the main thread only, per `mak:commit` §When to commit. `git push` — only on the user's explicit request. Subagents run neither
 
 ---
 

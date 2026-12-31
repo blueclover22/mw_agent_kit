@@ -61,4 +61,4 @@ If any of those observations are code issues, **ask the user whether to keep the
 
 - This skill writes **documents only** — no source-code changes.
 - Large analysis can be staged: agree with the user on which docs to fill this session and record the rest as `_(TODO)_`.
-- Do not run git commit/push unless the user explicitly says "commit"/"push".
+- Commit the finished doc set per `mak:commit` §When to commit. Never push without the user's explicit request.

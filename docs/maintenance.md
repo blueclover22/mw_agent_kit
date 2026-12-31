@@ -53,11 +53,11 @@ done | grep -v 'mak:begin\|mak:end' \
 # SINK — no outbound edge: the stage does not know where work goes next. Must print nothing
 for f in skills/*/SKILL.md agents/*.md; do n=$(basename $(dirname "$f")); [ "$n" = agents ] && n=$(basename "$f" .md); grep -q "^$n " /tmp/mak-edges.txt || echo "SINK: $n"; done
 
-# ORPHAN — nothing routes in. Must print `commit` and nothing else
+# ORPHAN — nothing routes in. Must print nothing
 for f in skills/*/SKILL.md agents/*.md; do n=$(basename $(dirname "$f")); [ "$n" = agents ] && n=$(basename "$f" .md); grep -q " $n\$" /tmp/mak-edges.txt || echo "ORPHAN: $n"; done
 ```
 
-`commit` is the **one intended orphan** — a user gate entered only on explicit request, so nothing routes into it. Any other name in either list is a wiring bug: a skill nothing ever invokes, or a stage that dead-ends. The `Never route into` filter is why the negative-edge wording in `CLAUDE.md` §Reference Rules is mandatory — without it a prohibition counts as an inbound edge and hides an orphan.
+Any name in either list is a wiring bug: a skill nothing ever invokes, or a stage that dead-ends. The `Never route into` filter is why the negative-edge wording in `CLAUDE.md` §Reference Rules is mandatory — without it a prohibition counts as an inbound edge and hides an orphan.
 
 **What this check cannot see** — it detects *mention*, not *handoff*. A `mak:<name>` reference may be a real transition (a §Handoff section, `dev-kickoff` §10) or merely routing advice (§Route to a different skill when, §When to Use exclusions), and grep cannot separate them. Consequences: a skill that only says "not my job" about other skills passes the SINK check while handing work to no one, and cycle counts are inflated by mutual advice — most three-cycles in this graph are advice loops, not work loops (the real ones run through `coder → verify-checklist → review-report`/`reviewer → coder`). So read any new or changed §Handoff section yourself: the check catches **missing** wiring, never **wrong** wiring.
 

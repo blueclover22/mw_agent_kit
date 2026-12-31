@@ -45,12 +45,12 @@
 | 여러 Phase 에 걸친 중장기 방향·우선순위 | `mak:roadmap-planning` |
 | 외부 자료 조사와 조사 문서 산출 | `mak:researcher` — 경로는 메인이 지정(프로젝트 규칙 우선, 기본 `docs/research/`) |
 | Markdown 문서 편집·동기화, 메인이 지정한 신규 문서 생성 | `mak:doc-editor` |
-| 다음 할 일이 미정인 작업 재개 / 문서 세트가 없는 프로젝트 / 커밋 | `mak:dev-resume` / `mak:reverse-engineering` / `mak:commit` |
+| 다음 할 일이 미정인 작업 재개 / 문서 세트가 없는 프로젝트 | `mak:dev-resume` / `mak:reverse-engineering` |
 
 > 여러 행에 걸리면 위에서부터 먼저 걸리는 행을 따른다. 단 검증·리뷰·감사 행은 배타 선택이 아니라 조건이 맞으면 순서대로 이어지는 단계다.
 
-- 개발 주기 — `mak:brainstorming` → `mak:dev-kickoff` → `mak:design-doc-template` → 구현 → `mak:verify-checklist` → `mak:review-report`
-- `mak:commit` 은 사용자 명시 요청 시에만 진입한다
+- 개발 주기 — `mak:brainstorming` → `mak:dev-kickoff` → `mak:design-doc-template` → 구현 → `mak:verify-checklist` → `mak:review-report` → `mak:commit`
+- 작업마다 검증 후 묻지 않고 커밋, push 는 요청 시만
 - 대화 단계(요구사항·옵션 승인·설계 게이트)와 설계 문서·로드맵 집필은 메인 스레드가 한다
 - subagent 보고는 사용자에게 안 보인다 — 메인은 위임마다 결과를 정리해 보고하고(리뷰는 R# 별 판정과 메인 판단을 구분), 전달 없이 턴을 끝내지 않는다
 - 조사 전용 위임(`mak:planner`·`mak:reviewer`·`mak:auditor`)은 범위가 겹치지 않으면 동시에 호출하고, 동시 호출에는 검증 명령을 맡기지 않는다

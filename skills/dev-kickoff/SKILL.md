@@ -94,7 +94,7 @@ Runs only after §6 design approval. Save it with meta `Status: approved`. This 
 
 `mak:dev-kickoff` never loops draft-then-rewrite on the same document — write it once here; later steps only revise it (§8 self-review fixes, §9 user change requests).
 
-**No git commits** — version control is done by the user, except on explicit request or when project rules say otherwise.
+**Do not commit the design doc on its own** — it goes in with the first stage it describes (§10, Commit).
 
 ### 8. Self-review
 
@@ -120,7 +120,8 @@ Only after §6 approval; the doc written once in §7 is never rewritten.
 | 2 | Verify each step | `mak:coder` runs `mak:verify-checklist` itself; confirm its reported results | Verify each step against its §5.0 criterion (`mak:verify-checklist` when commands are declared) and update its Status cell (per the `mak:design-doc-template` §5.0 status-column rule) |
 | 3 | Review on major-stage completion | `mak:reviewer` with the review scope and design doc path | Apply the `mak:review-report` checklist directly |
 | 4 | Doc sync when needed | `mak:doc-editor` with the documents to sync | Update documents directly |
-| 5 | **Report to the user after every delegation** | Subagent reports are not visible to the user — summarize what they need to judge, not the raw report (cite its path if saved). After `mak:coder`: changed files, verification results (✅ / ❌ / ⏭ not run) with their source (subagent report / main re-run), out-of-scope findings, deviations / assumptions / unverified items, any failure or escalation. After `mak:reviewer`: each 🔴 / 🟡 R# as reviewer verdict → your disposition (accept / reject / defer + reason) → action, kept separate (per the report's "For the main thread" section); items marked User decision go to the user undecided; verification results with their source; every G# recurrence-guard proposal (ask whether to apply it) | — |
+| 5 | Commit each stage that passed | The main thread runs `mak:commit` (its §When to commit decides whether to commit or ask) | Same |
+| 6 | **Report to the user after every delegation** | Subagent reports are not visible to the user — summarize what they need to judge, not the raw report (cite its path if saved). After `mak:coder`: changed files, verification results (✅ / ❌ / ⏭ not run) with their source (subagent report / main re-run), out-of-scope findings, deviations / assumptions / unverified items, any failure or escalation. After `mak:reviewer`: each 🔴 / 🟡 R# as reviewer verdict → your disposition (accept / reject / defer + reason) → action, kept separate (per the report's "For the main thread" section); items marked User decision go to the user undecided; verification results with their source; every G# recurrence-guard proposal (ask whether to apply it) | — |
 
 The design doc is the source of truth. All subsequent agents (or direct work) operate against it.
 

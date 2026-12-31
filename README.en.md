@@ -90,7 +90,7 @@ claude plugin uninstall mak@mw-agent-kit
 | `/mak:security-audit` | Project-wide security audit — OWASP Top 10:2025 + stack-specific modules, report saved to `docs/security/` (never modifies code) |
 | `/mak:doc-audit` | Doc-to-doc consistency audit + verification of code paths/symbols cited in documents |
 | `/mak:test-audit` | Existing-test audit — reports duplicate, low-value, misplaced, stale, flaky, heavy tests and gaps with evidence and proposes cleanup (on explicit request; never runs or edits tests) |
-| `/mak:commit` | Work wrap-up commit — gates, commit, at-a-glance result report. Other git ops (push, …) only on explicit request |
+| `/mak:commit` | Work wrap-up commit — commits without asking once a task is finished and verified, at-a-glance result report. Other git ops (push, …) only on explicit request |
 | `/mak:setup` | Install the common rules (workflow grades, principle mapping, delegation rules) into `~/.claude/CLAUDE.md` as a marker block |
 | `/mak:teardown` | Remove the installed marker block (run before uninstalling) |
 | `/mak:reverse-engineering` | Copy the doc set (7 core docs + `domains/`·`processes/`) and reverse-engineer the project |
@@ -147,7 +147,7 @@ The basic development flow:
    │            ▼
    │        ⑤ /mak:review-report ──────▶ [delegate] mak:reviewer — reports only, never edits
    └────────────┤ fixes needed → the main thread re-delegates to ④
-                ┊ not chained automatically — only on the user's explicit request
+                ┊ once the task is finished and verified, the main thread commits without asking
                 ▼
                 ⑥ /mak:commit ── commit after the gates
                    other git ops each need their own explicit request
@@ -158,7 +158,7 @@ The basic development flow:
                     the main thread assigns the path · parallel when outputs are separate files
 ```
 
-- Symbols: `▼ │` default progression · `▶` agent delegation · `┊` a user gate that never advances on its own · `⚑` approval gate · `▲ └─` rework loop
+- Symbols: `▼ │` default progression · `▶` agent delegation · `┊` a stage entered only when its conditions hold · `⚑` approval gate · `▲ └─` rework loop
 - The arrows are **routing hints the main thread consults**, not an execution path that advances on its own. Skills and agents never invoke each other directly; the main thread always decides the transition ([details](docs/guide.en.md#what-the-arrows-mean--routing-hints-not-guaranteed-execution))
 - What persists between stages is the **③ design doc**, not the conversation — when a session ends, only what the documents recorded survives
 

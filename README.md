@@ -90,7 +90,7 @@ claude plugin uninstall mak@mw-agent-kit
 | `/mak:security-audit` | 프로젝트 전체 보안 점검 — OWASP Top 10:2025 + 스택별 모듈, 보고서를 `docs/security/` 에 저장 (코드 수정 금지) |
 | `/mak:doc-audit` | 문서 ↔ 문서 정합성 감사 + 문서가 인용한 코드 경로·심볼의 실재성 대조 |
 | `/mak:test-audit` | 기존 테스트 코드 점검 — 중복·가치 낮음·구조 이탈·방치·불안정·자원 과다·공백을 근거와 함께 보고하고 정리안 제안 (명시 요청 시, 테스트 실행·수정 금지) |
-| `/mak:commit` | 작업 마무리 커밋 — 게이트 통과 후 커밋, 변경 내용 한눈 보고. push 등 기타 git 명령은 명시 요청 시에만 |
+| `/mak:commit` | 작업 마무리 커밋 — 작업이 끝나고 검증되면 묻지 않고 커밋, 변경 내용 한눈 보고. push 등 기타 git 명령은 명시 요청 시에만 |
 | `/mak:setup` | 공통 규칙(Workflow 등급·코딩 원칙 매핑·위임 규칙)을 `~/.claude/CLAUDE.md` 에 마커 블록으로 설치 |
 | `/mak:teardown` | 설치된 마커 블록 제거 (플러그인 삭제 전 실행) |
 | `/mak:reverse-engineering` | 문서 세트(핵심 7종 + `domains/`·`processes/`)를 복사하고 프로젝트를 리버스 엔지니어링 |
@@ -147,7 +147,7 @@ claude plugin eval . --tag smoke --runs 1 --ablation none --scaffold --no-publis
    │            ▼
    │        ⑤ /mak:review-report ──────▶ [위임] mak:reviewer — 보고만, 코드 수정 금지
    └────────────┤ 수정 필요 → 메인이 ④ 로 재위임
-                ┊ 자동으로 이어지지 않음 — 사용자가 명시 요청할 때만
+                ┊ 작업이 끝나고 검증되면 메인이 묻지 않고 커밋
                 ▼
                 ⑥ /mak:commit ── 게이트 통과 후 커밋
                    push 등 기타 git 명령은 각각 별도 명시 요청 시에만
@@ -158,7 +158,7 @@ claude plugin eval . --tag smoke --runs 1 --ablation none --scaffold --no-publis
           경로는 메인이 정해 넘김 · 산출 문서가 서로 다른 파일이면 병렬 위임
 ```
 
-- 기호: `▼ │` 기본 진행 · `▶` agent 위임 · `┊` 자동으로 이어지지 않는 사용자 게이트 · `⚑` 승인 게이트 · `▲ └─` 재작업 루프
+- 기호: `▼ │` 기본 진행 · `▶` agent 위임 · `┊` 조건이 맞을 때만 이어지는 단계 · `⚑` 승인 게이트 · `▲ └─` 재작업 루프
 - 화살표는 자동 실행 경로가 아니라 **메인 스레드가 참고하는 라우팅 힌트**입니다. skill·agent 끼리 서로를 직접 호출하지 않으며, 단계 전환은 항상 메인 스레드가 판단합니다 ([자세히](docs/guide.md#화살표의-의미--실행-보장이-아니라-라우팅-힌트))
 - 단계 사이에 남는 상태는 대화 맥락이 아니라 **③ 설계 문서**입니다 — 세션이 끊기면 문서에 적힌 것만 살아남습니다
 

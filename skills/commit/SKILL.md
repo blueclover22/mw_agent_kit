@@ -1,26 +1,39 @@
 ---
 name: commit
-description: Use when the user explicitly asks to commit the current changes. Push, amend, and rebase require separate explicit requests.
+description: Use when a requested task is finished and verified and its changes are still uncommitted, or when the user asks to commit. Never for push, amend, or rebase, which need their own explicit request.
 ---
 
 # mak:commit — Work Wrap-Up and Commit
 
-Running this skill is the user's explicit "commit" instruction — for the commit only.
+## When to commit
+
+This section is the ONE home of the commit rule. It covers the commit only; everything in §Prohibitions still needs its own explicit request.
+
+**Commit without asking** when one requested task is finished: its changes are in place and verified, and for Standard-or-above work each stage has passed review with no 🔴 left. One task, one commit — do not let the next task start on top of uncommitted work. Only the main thread commits.
+
+**Stop and ask instead** when:
+
+- a declared verification command failed or could not be run
+- a change looks like a secret
+- a decision still open with the user could change these files
+- your changes and changes that were already uncommitted sit in the same file and cannot be separated
+
+**Do not commit** when the user or the project's rules say not to, or the folder is not a git repository.
 
 ## Procedure
 
 ### 1. Inspect
 
-`git status` + `git diff` (staged / unstaged / untracked). Nothing to commit → report and stop. Identify which task the changes belong to.
+`git status` + `git diff` (staged / unstaged / untracked). Nothing to commit → report and stop. Identify which task the changes belong to. Changes that were there before the task are the user's: leave them unstaged and list them in the report.
 
 ### 2. Gates
 
-Results are reported once, in the §5 report. Surface immediately only findings that need a user decision (split proposal, unverified proceed, suspected secret).
+Results are reported once, in the §5 report. Surface immediately only findings that need a user decision (§When to commit, "Stop and ask").
 
 - **Verification** — confirm the changes were verified (`mak:verify-checklist` results or the project's verify commands).
   - Not verified, and the project declares verification commands (per the `mak:verify-checklist` §Verification Order priority rule, which owns what counts as declared) → run those commands as documented, with no auto-fix or formatter flags. Build/type check, lint, and tests are common examples, but run whatever the project declares — a docs-only project may declare a manifest validator and consistency greps instead. Then re-check `git status` since builds and tests produce artifacts. On failure, either get explicit confirmation to proceed unverified, or stop and route the fix through the normal flow before re-entering this skill.
-  - Not verified, and the project declares none → report this gap and the remaining verification blind spot to the user, and get explicit confirmation before proceeding unverified.
-- **Precise changes** — one purpose per commit. Unrelated changes mixed in → propose a split or leave them unstaged; never bundle silently.
+  - Not verified, and the project declares none → commit, and state in the report that nothing was verified and what remains unchecked.
+- **Precise changes** — one purpose per commit. Two purposes within the task → two commits; unrelated changes → leave them unstaged. Never bundle silently.
 - **Hygiene** — exclude temp/junk files, logs, large binaries, and secrets. Never commit a suspected secret without asking, even if staged.
 
 ### 3. Stage deliberately
@@ -61,7 +74,7 @@ Pre-commit self-check: the message body (logical view) and the staged files (phy
 
 **Never pass the message as a shell argument.** Write it to a temp file outside the repository (session scratchpad or OS temp dir), run `git commit -F <file>`, then delete the file. `-m` quoting rules differ per shell and silently corrupt multi-line messages — a PowerShell here-string (`@'…'@`) executed under bash commits `@` as the subject. A temp file inside the working tree is not an option: it shows up as untracked and can be swept into a later commit.
 
-Then report in the user's language (one commit per purpose; more if a split was agreed in §2):
+Then report in the user's language (one commit per purpose):
 
 ```
 ## Commit Result

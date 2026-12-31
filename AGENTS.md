@@ -32,4 +32,4 @@ Conditional checks (graph connectivity, local smoke, setup/teardown round-trip, 
 
 ## Git
 
-Commit/push only when the user explicitly says "commit"/"push".
+Commit each task once it is finished and verified, per `mak:commit` §When to commit. Push only when the user explicitly asks.

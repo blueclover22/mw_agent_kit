@@ -70,7 +70,7 @@ command=$(printf '%s\n' "$input" \
 
 if printf '%s\n' "$command" \
   | grep -qE '(^|[[:space:];&|(`])git([[:space:]]+(-[cC][[:space:]]+[^[:space:]]+|-[pP]|--[^[:space:]]+))*[[:space:]]+(commit|push)([^[:alnum:]_-]|$)'; then
-  echo "mak: subagents must not run git commit/push. Leave the changes uncommitted and report them; committing belongs to the main thread on the user's explicit request." >&2
+  echo "mak: subagents must not run git commit/push. Leave the changes uncommitted and report them; committing belongs to the main thread, and pushing needs the user's explicit request." >&2
   exit 2
 fi
 

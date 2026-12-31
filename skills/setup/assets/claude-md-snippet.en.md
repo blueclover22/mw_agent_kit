@@ -45,12 +45,12 @@ The user who installed this block has **pre-approved subagent delegation** in th
 | Mid/long-term direction and priorities across phases | `mak:roadmap-planning` |
 | External-source research and producing a research document | `mak:researcher` — the main thread assigns the path (project rules win; default `docs/research/`) |
 | Editing/syncing Markdown documents, or creating one the main thread specifies | `mak:doc-editor` |
-| Resuming work with no decided next task / a project with no doc set / committing | `mak:dev-resume` / `mak:reverse-engineering` / `mak:commit` |
+| Resuming work with no decided next task / a project with no doc set | `mak:dev-resume` / `mak:reverse-engineering` |
 
 > When a request matches several rows, follow the first one from the top. The verify / review / audit rows are sequential stages when their conditions hold, though — not exclusive choices.
 
-- Development cycle — `mak:brainstorming` → `mak:dev-kickoff` → `mak:design-doc-template` → implement → `mak:verify-checklist` → `mak:review-report`
-- `mak:commit` runs only on explicit user request
+- Development cycle — `mak:brainstorming` → `mak:dev-kickoff` → `mak:design-doc-template` → implement → `mak:verify-checklist` → `mak:review-report` → `mak:commit`
+- Commit each task once verified, without asking; push only on explicit request
 - Conversation stages (requirements, option approval, design gates) and design-doc/roadmap writing are main-thread work
 - A subagent's report is not visible to the user — after every delegation the main thread summarizes the result for the user (for a review, each R#'s reviewer verdict apart from the main thread's disposition), and never ends the turn without relaying it
 - Investigation-only delegations (`mak:planner`, `mak:reviewer`, `mak:auditor`) run concurrently when scopes are disjoint; concurrent ones get no verification commands

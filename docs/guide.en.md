@@ -32,7 +32,7 @@ The kit packages the core stages that repeat in every project — idea divergenc
 | `mak:security-audit` | Project- or module-wide security audit. Stack detection → OWASP Top 10:2025 + conditional modules (secrets, dependencies, IaC/containers, API Top 10:2023, LLM Top 10:2025) → read-only runs of installed scanners only → severity/confidence classification → saved report (default `docs/security/`). Change-set review belongs to `mak:review-report`. Reports only; never modifies code |
 | `mak:doc-audit` | Doc-to-doc consistency audit + verification of code paths/symbols cited in documents. `mak:review-report` audits one design against implementation; `mak:doc-audit` checks whether other docs citing that slice remain valid — the gap. Triggered after slice/phase completion, at phase transitions, or before handing off an unfinished session. Reports only; never edits documents |
 | `mak:test-audit` | Existing-test audit. Traces the tests of the entry points (named or changed modules) and reports 7 items — duplicate, low value, misplaced, stale, flaky signals, heavy, gap — in `mak:review-report` grades, proposing a cleanup per item (keep, merge, delete, move, add) with evidence. SSOT for the detailed test criteria. Invoked on explicit request only; never runs or edits tests |
-| `mak:commit` | Work wrap-up commit. Pre-commit gates (verification confirmed, every changed line ties to the request, junk/secret scan) → commit with a message matching the repo's convention → at-a-glance result report. Invoking the skill counts as the explicit commit request; other git ops (push/amend/rebase, …) run only on the user's explicit request |
+| `mak:commit` | Work wrap-up commit. Pre-commit gates (verification confirmed, every changed line ties to the request, junk/secret scan) → commit with a message matching the repo's convention → at-a-glance result report. Runs without asking once a task is finished and verified (it stops and asks on a failed check, a suspected secret, or an open decision); other git ops (push/amend/rebase, …) run only on the user's explicit request |
 | `mak:setup` / `mak:teardown` | Install / remove the common rules as a marker block in `~/.claude/CLAUDE.md` |
 | `mak:reverse-engineering` | Copy the doc set (7 core docs + `domains/`·`processes/`) into the project's `docs/` and fill it via code analysis |
 
@@ -91,7 +91,7 @@ Requirements received
    │        ⑤ mak:review-report ──────▶ [delegate] mak:reviewer — reports only, never edits
    └────────────┤ fixes needed → reviewer does not fix; the main thread re-delegates to ④
                 ┊
-                ┊ not chained automatically — only on the user's explicit request
+                ┊ once the task is finished and verified, the main thread commits without asking
                 ▼
                 ⑥ mak:commit ── commit after the gates (verification · precise changes · hygiene)
                    push/amend and other git ops each need their own explicit request
@@ -104,7 +104,7 @@ Requirements received
                     are separate files
 ```
 
-> Symbols: `▼ │` default progression · `▶` agent delegation · `┊` a user gate that never advances on its own · `⚑` approval gate (impassable without user confirmation) · `▲ └─` rework loop
+> Symbols: `▼ │` default progression · `▶` agent delegation · `┊` a stage entered only when its conditions hold · `⚑` approval gate (impassable without user confirmation) · `▲ └─` rework loop
 
 > `mak:dev-resume` and `mak:doc-audit` are not stages of ①–⑥. The former runs **before entering** the cycle (finding what to do from the documents; user name-invocation only); the latter runs **after several turns** of it (when cross-document drift has had time to accumulate). Neither belongs in every cycle.
 
@@ -115,7 +115,7 @@ Requirements received
 The arrows above are **not an execution path that advances on its own.** mak has no scheduler; the main thread is always what decides and performs a stage transition. Skills and agents never invoke each other directly — when ⑤ turns up something to fix, `mak:reviewer` does not call `mak:coder`; it reports back and asks the main thread to re-delegate. So this picture is an advisory graph the main thread consults:
 
 - Skipping stages or going back is normal — each skill's entry conditions (frontmatter `description` and §When to Use) outrank the arrows
-- ⑥ `mak:commit` is not chained from the preceding stage. Committing is a gate entered only on the user's explicit request
+- ⑥ `mak:commit` runs without asking once a task is finished and verified. Its §When to commit sets the conditions for stopping to ask, and a push always needs an explicit request
 - What persists between stages is the **design doc** (including its §5.0 step status column), not the conversation. When a session ends, only what the documents recorded survives — which is why resuming starts with `mak:dev-resume` reading them
 
 ## 4. `mak:roadmap-planning` — the Roadmap Axis
@@ -128,7 +128,7 @@ mak:roadmap-planning (once at project start + periodic updates)
       ▼
 [opt] mak:brainstorming → mak:dev-kickoff → [mak:planner Brief if needed]
       → mak:design-doc-template → implement → mak:verify-checklist → mak:review-report
-      ┄▶ (only on the user's explicit request) mak:commit
+      → mak:commit (once the task is finished and verified)
 ```
 
 ## 5. Install and Apply
