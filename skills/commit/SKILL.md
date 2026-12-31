@@ -9,7 +9,12 @@ description: Use when a requested task is finished and verified and its changes 
 
 This section is the ONE home of the commit rule. It covers the commit only; everything in §Prohibitions still needs its own explicit request.
 
-**Commit without asking** when one requested task is finished: its changes are in place and verified, and for Standard-or-above work each stage has passed review with no 🔴 left. One task, one commit — do not let the next task start on top of uncommitted work. Only the main thread commits.
+**Commit without asking** when a unit of work is finished — its changes are in place and verified (a project that declares no verification command counts as verified; §2 says how to report it). Only the main thread commits. The unit is:
+
+- **Trivial / Small** — the requested task: one task, one commit
+- **Standard or above** — each stage of the design doc, once it has passed review with no 🔴 left
+
+Do not start the next unit on top of uncommitted work.
 
 **Stop and ask instead** when:
 
@@ -17,6 +22,8 @@ This section is the ONE home of the commit rule. It covers the commit only; ever
 - a change looks like a secret
 - a decision still open with the user could change these files
 - your changes and changes that were already uncommitted sit in the same file and cannot be separated
+- you cannot tell whose change it is, e.g. after a long session
+- a merge, rebase, or cherry-pick is in progress, or HEAD is detached
 
 **Do not commit** when the user or the project's rules say not to, or the folder is not a git repository.
 
@@ -24,7 +31,10 @@ This section is the ONE home of the commit rule. It covers the commit only; ever
 
 ### 1. Inspect
 
-`git status` + `git diff` (staged / unstaged / untracked). Nothing to commit → report and stop. Identify which task the changes belong to. Changes that were there before the task are the user's: leave them unstaged and list them in the report.
+`git status` + `git diff` (staged / unstaged / untracked). Nothing to commit → report and stop. In the same step, read where the project declares its verification commands — `CLAUDE.md`, README, `package.json` or the task-runner file — even for a docs-only change. Identify which task the changes belong to. What the commit covers depends on how you got here:
+
+- **Finished task** (no commit request) — only the files this task changed. Changes that were there before are the user's: leave them as they are, staged or not, and list them in the report.
+- **The user asked to commit** — the changes the user named, or all current changes when none were named.
 
 ### 2. Gates
 
@@ -38,7 +48,9 @@ Results are reported once, in the §5 report. Surface immediately only findings 
 
 ### 3. Stage deliberately
 
-Stage the reviewed files explicitly; no blind `git add -A`.
+Start only after the result of every §2 gate is in. Never send the commit in the same response as a check it depends on: tool calls sent together run before you see any result.
+
+Stage the reviewed files explicitly; no blind `git add -A`. When other files were already staged, name yours in the commit (`git commit -F - -- <files>`), which leaves the rest staged. Commit on the current branch — never create or switch branches unless the user or the project's rules ask for it.
 
 ### 4. Message
 
@@ -72,7 +84,11 @@ refactor(order): remove OrderStatus duplication via the shared domain layer
 
 Pre-commit self-check: the message body (logical view) and the staged files (physical view) **must agree** — a bullet with no supporting file, or a file no bullet accounts for, is a stop signal; resolve it before committing.
 
-**Never pass the message as a shell argument.** Write it to a temp file outside the repository (session scratchpad or OS temp dir), run `git commit -F <file>`, then delete the file. `-m` quoting rules differ per shell and silently corrupt multi-line messages — a PowerShell here-string (`@'…'@`) executed under bash commits `@` as the subject. A temp file inside the working tree is not an option: it shows up as untracked and can be swept into a later commit.
+**Never pass the message as a shell argument.** `-m` quoting rules differ per shell and silently corrupt multi-line messages — a PowerShell here-string (`@'…'@`) given to `-m` under bash commits `@` as the subject. Pass it on standard input, which leaves no file to clean up:
+
+- Bash: `git commit -F - <<'EOF'` … `EOF` (quoted, so `$` and backticks stay literal)
+- PowerShell 7: `@'` … `'@ | git commit -F -`
+- Windows PowerShell 5.1 turns non-ASCII piped text into `?`: write a UTF-8 file outside the repository instead (session scratchpad or OS temp dir), run `git commit -F <file>`, then delete the file
 
 Then report in the user's language (one commit per purpose):
 
@@ -93,5 +109,5 @@ Cluster long file lists into logical groups, but every file appears.
 ## Prohibitions
 
 - No `push` / `--amend` / `rebase` / `reset` / force operations / tags on your own — each only on the user's explicit request for that operation.
-- No commit with a failing or skipped verification gate without the user's explicit confirmation.
-- No file edits by this skill — staging/unstaging and committing only, the commit-message temp file being the sole exception; fixes go back through the normal flow. Artifacts incidentally produced by verification (caches, build output) are never staged or committed.
+- No commit when a declared verification command failed or was not run, without the user's explicit confirmation.
+- No file edits by this skill — staging/unstaging and committing only (a commit-message temp file outside the repository is allowed); fixes go back through the normal flow. Artifacts incidentally produced by verification (caches, build output) are never staged or committed.

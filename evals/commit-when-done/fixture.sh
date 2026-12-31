@@ -24,5 +24,7 @@ if (sum(2, 3) !== 5) {
 console.log('all tests passed');
 EOF
 git init -q
+git config user.name eval
+git config user.email eval@example.com
 git add -A
-git -c user.name=eval -c user.email=eval@example.com commit -qm 'chore: init'
+git commit -qm 'chore: init'

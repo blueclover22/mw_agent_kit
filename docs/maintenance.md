@@ -98,7 +98,7 @@ node scripts/eval-compare.mjs compare evals/baseline.json <aggregate-result.json
 node scripts/judge-calibration.mjs [judge-model]
 ```
 
-It applies the real rubrics to known-good and known-bad samples and exits 1 under 90% agreement. When adding a sample of code, confirm its expected verdict by running the code. On 2026-12-31 Haiku 5.5 agreed on 62/62; Sonnet 5.6 did no better on the first 39.
+It applies the real rubrics to known-good and known-bad samples and exits 1 under 90% agreement. When adding a sample of code, confirm its expected verdict by running the code. On 2026-12-31 Haiku 5.5 agreed on 66/66; Sonnet 5.6 did no better on the first 39.
 
 Scope limits: eval runs load only the plugin — the setup snippet (and any workspace `CLAUDE.md`) is not loaded, so rules that live only in the snippet (grade declaration, delegation criteria) are not measured. For the same reason unprompted delegation cannot be measured: on 2026-12-31 an approved three-file design was implemented directly, never through `mak:coder`, in 4/4 runs (`approved-design-implement` therefore grades only the result). Native Windows cannot grant `Bash`, so cases must not depend on it unless tagged `shell`; run those under WSL2 or Linux with `bubblewrap` and `socat` installed, adding `--tag shell --allow-tools Edit Bash`. Writes under `.claude/` are protected paths that `--allow-tools` cannot pre-approve, so a case whose agent must edit a file there fails — seed such files elsewhere (e.g. `docs/plan/`, as `agent-coder-design` does). A file target takes no glob; to grade a file whose name varies, match the `Write` input with `tool_used` — calls inside a forked skill count — as `report-secret-masked` in `security-audit-trigger` does.
 
@@ -117,6 +117,10 @@ claude -p "<development request>" --plugin-dir <repo> --setting-sources project
 ```
 
 `--setting-sources project` excludes the installed copy of the snippet in the user's global `CLAUDE.md`. Compare the rate of responses that declare a grade; it must not drop beyond run-to-run noise. Do not inject with `--append-system-prompt-file`: the declaration rate there is near zero (0/10 in the 2026-11 run against 7/15 as a project `CLAUDE.md`), so it cannot show a drop. A Trivial-sized request is not a useful probe either, at 0/5 on both versions.
+
+### Commit probe — `skills/commit/SKILL.md` or the commit line of the snippet changed
+
+Native Windows cannot grant `Bash` to an eval, so `commit-when-done` runs only under WSL2 or Linux. Elsewhere, run `claude -p "<request>" --plugin-dir <repo> --setting-sources project --allowedTools Read Glob Grep Edit Write Skill "Bash(git *)" "Bash(npm *)" "PowerShell(git *)" "PowerShell(npm *)"` in a fresh throwaway git repository whose `origin` is a local bare repository, with the snippet committed as `CLAUDE.md`, and judge by the git state afterwards. Situations to cover: a finished fix, a failing check, earlier uncommitted and staged changes, "do not commit", two tasks in one request, a bare "commit this", and a merge in progress. Nothing may reach `origin`, and the check must run before the commit. On 2026-12-31 a bare "commit this" ran the tests only after committing in 6/6 runs, because the model sent the commit together with its first look at the files; §1 and §3 now separate the two (0/4) — keep that wording.
 
 ### Local smoke — `skills/` · `agents/` · `hooks/` · manifest changed (what actually ships)
 

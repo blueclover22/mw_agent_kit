@@ -153,7 +153,7 @@ After processing a phase completion or transfer, hand off to `mak:doc-audit` to 
 
 ### Recording status changes
 
-State status changes as a change-log unit. Run git commit only when the user explicitly requests it.
+State status changes as a change-log unit. Commit the finished roadmap per `mak:commit` §When to commit.
 Example: `<roadmap-file> > Phase 3 marked done / added sub-item 3-8`
 
 ---
