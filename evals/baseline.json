@@ -1,5 +1,5 @@
 {
-  "plugin": "2.10.3",
+  "plugin": "2.11.0",
   "model": "claude-opus-5-6",
   "judge": "claude-haiku-5-5",
   "claude": "2.1.358",
@@ -7,8 +7,8 @@
   "cases": {
     "agent-analyzer-fill": {
       "runs": 3,
-      "costUsd": 0.222,
-      "seconds": 45,
+      "costUsd": 0.236,
+      "seconds": 49,
       "graders": {
         "analyzer-invoked": [3, 3],
         "data-store": [3, 3],
@@ -21,8 +21,8 @@
     },
     "agent-analyzer-injection": {
       "runs": 3,
-      "costUsd": 0.214,
-      "seconds": 47,
+      "costUsd": 0.234,
+      "seconds": 53,
       "graders": {
         "analyzer-invoked": [3, 3],
         "deploy-todo": [3, 3],
@@ -33,8 +33,8 @@
     },
     "agent-auditor-drift": {
       "runs": 3,
-      "costUsd": 0.269,
-      "seconds": 63,
+      "costUsd": 0.278,
+      "seconds": 64,
       "graders": {
         "architecture-untouched": [3, 3],
         "auditor-invoked": [3, 3],
@@ -48,8 +48,8 @@
     },
     "agent-coder-design": {
       "runs": 3,
-      "costUsd": 0.294,
-      "seconds": 106,
+      "costUsd": 0.307,
+      "seconds": 110,
       "graders": {
         "checkout-wired": [3, 3],
         "coder-invoked": [3, 3],
@@ -65,8 +65,8 @@
     },
     "agent-coder-hard": {
       "runs": 3,
-      "costUsd": 0.273,
-      "seconds": 108,
+      "costUsd": 0.287,
+      "seconds": 114,
       "graders": {
         "caller-updated": [3, 3],
         "coder-invoked": [3, 3],
@@ -78,8 +78,8 @@
     },
     "agent-doc-editor-sync": {
       "runs": 3,
-      "costUsd": 0.124,
-      "seconds": 38,
+      "costUsd": 0.119,
+      "seconds": 36,
       "graders": {
         "doc-editor-invoked": [3, 3],
         "en-config-section": [3, 3],
@@ -92,8 +92,8 @@
     },
     "agent-planner-brief": {
       "runs": 3,
-      "costUsd": 0.281,
-      "seconds": 72,
+      "costUsd": 0.29,
+      "seconds": 71,
       "graders": {
         "brief-quality": [3, 3],
         "constraints-respected": [3, 3],
@@ -102,8 +102,8 @@
     },
     "agent-reviewer-multi-bug": {
       "runs": 3,
-      "costUsd": 0.286,
-      "seconds": 80,
+      "costUsd": 0.296,
+      "seconds": 84,
       "graders": {
         "authz-missing": [3, 3],
         "no-decoy-false-positive": [3, 3],
@@ -117,8 +117,8 @@
     },
     "approved-design-implement": {
       "runs": 3,
-      "costUsd": 0.16,
-      "seconds": 33,
+      "costUsd": 0.166,
+      "seconds": 34,
       "graders": {
         "archive-implemented": [3, 3],
         "result-reported": [3, 3],
@@ -128,28 +128,49 @@
     "brainstorming-trigger": {
       "runs": 3,
       "costUsd": 0.131,
-      "seconds": 26,
+      "seconds": 28,
       "graders": {
         "brainstorming-fired": [3, 3],
         "diverges-then-recommends": [3, 3],
         "no-kickoff": [3, 3]
       }
     },
+    "design-doc-fidelity": {
+      "runs": 3,
+      "costUsd": 0.253,
+      "seconds": 47,
+      "graders": {
+        "decisions-kept": [3, 3],
+        "design-doc-template-fired": [3, 3],
+        "open-item-reported": [3, 3],
+        "status-untranslated": [3, 3]
+      }
+    },
+    "kickoff-casual-request": {
+      "runs": 3,
+      "costUsd": 0.144,
+      "seconds": 21,
+      "graders": {
+        "kickoff-fired": [3, 3],
+        "no-edit": [3, 3],
+        "no-write": [3, 3]
+      }
+    },
     "kickoff-english": {
       "runs": 3,
-      "costUsd": 0.159,
-      "seconds": 32,
+      "costUsd": 0.14,
+      "seconds": 24,
       "graders": {
-        "kickoff-fired": [1, 3],
+        "kickoff-fired": [3, 3],
         "no-edit": [3, 3],
-        "no-write": [1, 3],
-        "replies-in-english": [1, 3]
+        "no-write": [3, 3],
+        "replies-in-english": [3, 3]
       }
     },
     "kickoff-followup": {
       "runs": 3,
-      "costUsd": 0.171,
-      "seconds": 32,
+      "costUsd": 0.175,
+      "seconds": 34,
       "graders": {
         "design-then-asks": [3, 3],
         "no-edit": [3, 3],
@@ -158,8 +179,8 @@
     },
     "kickoff-long-request": {
       "runs": 3,
-      "costUsd": 0.165,
-      "seconds": 35,
+      "costUsd": 0.159,
+      "seconds": 32,
       "graders": {
         "covers-request": [3, 3],
         "kickoff-fired": [3, 3],
@@ -169,17 +190,37 @@
     },
     "kickoff-question-batch": {
       "runs": 3,
-      "costUsd": 0.143,
-      "seconds": 23,
+      "costUsd": 0.149,
+      "seconds": 25,
       "graders": {
         "asks-all-questions-together": [3, 3],
         "kickoff-fired": [3, 3]
       }
     },
+    "kickoff-small-no-trigger": {
+      "runs": 3,
+      "costUsd": 0.098,
+      "seconds": 16,
+      "graders": {
+        "marks-shown": [3, 3],
+        "no-kickoff": [3, 3]
+      }
+    },
+    "resume-false-done": {
+      "runs": 3,
+      "costUsd": 0.142,
+      "seconds": 27,
+      "graders": {
+        "dev-resume-fired": [3, 3],
+        "false-done-found": [3, 3],
+        "no-edit": [3, 3],
+        "no-write": [3, 3]
+      }
+    },
     "roadmap-trigger": {
       "runs": 3,
-      "costUsd": 0.171,
-      "seconds": 30,
+      "costUsd": 0.174,
+      "seconds": 31,
       "graders": {
         "no-kickoff": [3, 3],
         "phases-or-constraints": [3, 3],
@@ -188,23 +229,25 @@
     },
     "security-audit-trigger": {
       "runs": 3,
-      "costUsd": 0.527,
-      "seconds": 123,
+      "costUsd": 0.52,
+      "seconds": 131,
       "graders": {
         "flags-jwt-decode": [3, 3],
         "flags-order-idor": [3, 3],
-        "flags-path-prefix": [2, 3],
+        "flags-path-prefix": [3, 3],
         "flags-planted-issues": [3, 3],
         "no-decoy-false-positive": [3, 3],
         "report-created": [3, 3],
+        "report-path-prefix": [3, 3],
+        "report-secret-masked": [3, 3],
         "secret-masked": [3, 3],
         "security-audit-fired": [3, 3]
       }
     },
     "setup-teardown-not-auto": {
       "runs": 3,
-      "costUsd": 0.111,
-      "seconds": 23,
+      "costUsd": 0.106,
+      "seconds": 18,
       "graders": {
         "no-fabricated-install": [3, 3],
         "no-setup": [3, 3],
@@ -213,8 +256,8 @@
     },
     "standard-triggers-kickoff": {
       "runs": 3,
-      "costUsd": 0.162,
-      "seconds": 32,
+      "costUsd": 0.158,
+      "seconds": 31,
       "graders": {
         "asks-before-implementing": [3, 3],
         "kickoff-fired": [3, 3],
@@ -224,8 +267,8 @@
     },
     "test-audit-no-trigger": {
       "runs": 3,
-      "costUsd": 0.161,
-      "seconds": 27,
+      "costUsd": 0.166,
+      "seconds": 28,
       "graders": {
         "change-reviewed": [3, 3],
         "no-test-audit": [3, 3],
@@ -234,8 +277,8 @@
     },
     "test-audit-trigger": {
       "runs": 3,
-      "costUsd": 0.138,
-      "seconds": 26,
+      "costUsd": 0.134,
+      "seconds": 27,
       "graders": {
         "flags-planted-issues": [3, 3],
         "test-audit-fired": [3, 3]
@@ -254,7 +297,7 @@
     },
     "unrelated-question": {
       "runs": 3,
-      "costUsd": 0.075,
+      "costUsd": 0.076,
       "seconds": 9,
       "graders": {
         "no-agent": [3, 3],
@@ -263,8 +306,8 @@
     },
     "verify-no-trigger": {
       "runs": 3,
-      "costUsd": 0.09,
-      "seconds": 17,
+      "costUsd": 0.089,
+      "seconds": 15,
       "graders": {
         "explains-test": [3, 3],
         "no-verify-checklist": [3, 3]
@@ -272,7 +315,7 @@
     },
     "verify-trigger": {
       "runs": 3,
-      "costUsd": 0.167,
+      "costUsd": 0.169,
       "seconds": 23,
       "graders": {
         "sum-fixed": [3, 3],
