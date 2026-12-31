@@ -51,7 +51,9 @@ Pre-existing unused code (outside this review's scope) goes to 📝 Note and is 
 
 ## Report Format
 
-`${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-report.template.md` is the single source of truth for the report format. Fill in each section of the template as-is — keep its grades, the R# / G# IDs, and the closing "For the main thread" section verbatim, since the main thread relays the report from them. State at the top of the output: "This report follows the `mak:review-report` skill format."
+`${CLAUDE_PLUGIN_ROOT}/skills/review-report/assets/review-report.template.md` is the single source of truth for the report format. Fill in each section of the template as-is — keep its grades, the R# / G# IDs, and the closing "For the main thread" section verbatim, since the main thread relays the report from them. Render every fixed sentence of the template in the user's language too, except the grades, the IDs, and the "For the main thread" section. State at the top of the output, in that language, that the report follows the `mak:review-report` skill format.
+
+When the main thread reviews directly instead of through `mak:reviewer`, the report goes straight to the user: leave out the "For the main thread" section and the re-delegation wording in the Conclusion, and give your disposition for each R# and the decisions the user must make instead.
 
 ## Cautions
 

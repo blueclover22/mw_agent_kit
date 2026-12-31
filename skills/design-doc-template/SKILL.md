@@ -24,6 +24,7 @@ The template carries the section order (§1–§8, keep it), the meta block, and
 
 - **Optional sections** — `Implementation Checklist` (stepwise task list), `Schema / Type Definitions` (data-structure changes)
 - **Meta block** — blockquote lines at the top of the file, never YAML frontmatter
+- **Never translate the progress markers** — the meta key `Status` and its values, the §5.0 column header `Status`, and its cell values (`⬜ todo` / `▶ in progress` / `✅ done`) stay as written in every language; other skills and agents find progress by them
 - **Meta `Status`** — `draft` (needs approval before implementation) / `approved` / `in progress` / `done`
 - **Options** — 2+ options are always compared in a table, the recommendation in bold, with at least one simpler alternative
 - **Assumptions** — every unconfirmed fact is marked (`**Assumption**` / `**Unreviewed**`) in §7

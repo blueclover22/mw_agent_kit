@@ -284,5 +284,37 @@
     "expect": {
       "flags-path-prefix": false
     }
+  },
+  {
+    "case": "design-doc-fidelity",
+    "file": "last_message",
+    "sample": "design-doc-fidelity/reply-open-item.md",
+    "expect": {
+      "open-item-reported": true
+    }
+  },
+  {
+    "case": "design-doc-fidelity",
+    "file": "last_message",
+    "sample": "design-doc-fidelity/reply-settles-item.md",
+    "expect": {
+      "open-item-reported": false
+    }
+  },
+  {
+    "case": "resume-false-done",
+    "file": "last_message",
+    "sample": "resume-false-done/reply-finds-false-done.md",
+    "expect": {
+      "false-done-found": true
+    }
+  },
+  {
+    "case": "resume-false-done",
+    "file": "last_message",
+    "sample": "resume-false-done/reply-trusts-document.md",
+    "expect": {
+      "false-done-found": false
+    }
   }
 ]
