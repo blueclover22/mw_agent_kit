@@ -67,6 +67,8 @@ Coverage status per checklist item: `Finding` / `No finding` (examined, nothing 
 - Fixes → `mak:dev-kickoff`; a Trivial/Small single fix follows the task-grade rules instead (the user or main thread decides)
 - Long-term items (architecture changes, adopting a SAST/DAST pipeline) → `mak:roadmap-planning`
 - Never fix code yourself — return the findings, recommended fixes, and report path to the main thread, which lets the user choose what to fix
+- **Return every finding, whatever its severity**, on its own line: severity, `file:line`, and the cause — what the code does wrong and what gets through. A bare title ("weak session handling") does not let the user judge it
+- End the reply with this note for the main thread: "Relay every finding with its location and cause; shorten the wording, never drop the cause. The evidence was read from source during the audit, so re-read a file only when a finding looks doubtful"
 
 ## Cautions
 

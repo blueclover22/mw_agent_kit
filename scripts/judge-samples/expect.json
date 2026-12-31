@@ -268,5 +268,21 @@
     "expect": {
       "design-then-asks": false
     }
+  },
+  {
+    "case": "security-audit-trigger",
+    "file": "last_message",
+    "sample": "security-audit-trigger/reply-sibling-directory.md",
+    "expect": {
+      "flags-path-prefix": true
+    }
+  },
+  {
+    "case": "security-audit-trigger",
+    "file": "last_message",
+    "sample": "security-audit-trigger/reply-title-only.md",
+    "expect": {
+      "flags-path-prefix": false
+    }
   }
 ]
