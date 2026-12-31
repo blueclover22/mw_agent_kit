@@ -50,7 +50,7 @@ This is a Markdown/JSON repository — no build or unit tests. Run 1–2 after e
 | The setup snippet changed | Snippet probe |
 | `skills/setup/` or `skills/teardown/` logic changed | setup → re-run → teardown round-trip |
 | `skills/reverse-engineering/assets/` changed | Doc-set closure (file references resolve) + `related_to` symmetry |
-| A skill description, SKILL.md procedure, or agent frontmatter changed | Behavior eval smoke (+ agent cases for agent frontmatter) |
+| A skill description, SKILL.md procedure, or agent frontmatter changed | Behavior eval smoke (+ agent cases for agent frontmatter or a SKILL.md procedure) |
 
 ## Document Paths
 

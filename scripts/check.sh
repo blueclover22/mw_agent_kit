@@ -81,6 +81,16 @@ report "'---' inside eval frontmatter value" "$(
                fm && index($0, "---") { print FILENAME ":" FNR }' {} + 2>&1
 )"
 
+# An unquoted ": " in a description is a YAML error, and the eval run then drops that case
+# with one line of output and carries on.
+report "unquoted ': ' in eval prompt description" "$(grep -nE '^description: [^"'"'"'].*: ' evals/*/prompt.md)"
+
+# Running a case with context.history_file writes the full session next to it, account IDs included.
+# .gitignore skips that file by name; this catches the content under any name before it is committed.
+report "session record or account ID in evals/" "$(
+  git grep -lE --untracked '"(accountUuid|organizationUuid|userEmail)"' -- evals scripts/judge-samples
+)"
+
 # Subagent git guard. Arguments are JSON-escaped, as the hook receives them on stdin.
 hook_case() {
   # $1 = expected exit code, $2 = agent_type ("" = main thread), $3 = command, $4 = description

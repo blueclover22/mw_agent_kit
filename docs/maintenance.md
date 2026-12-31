@@ -72,14 +72,35 @@ claude plugin eval . --tag smoke --runs 1 --ablation none --scaffold --no-publis
 Full routing check (**required** before a release that changes the setup snippet, a skill description, or routing):
 
 ```
-claude plugin eval . --tag routing --runs 3 --ablation with-without --scaffold --no-publish --max-cost-usd 25 --allow-tools Edit Write --trust-plugin
+claude plugin eval . --tag routing --runs 3 --ablation with-without --scaffold --no-publish --max-cost-usd 25 --allow-tools Edit Write --trust-plugin --model claude-opus-5-6 --judge-model claude-haiku-5-5 -j 3
 ```
 
-An agent-frontmatter change also runs `--tag agent --ablation none` (same other flags) — plugin agents do not exist in the baseline arm.
+Agent check (**required** before a release that changes an agent or a SKILL.md procedure): the same command with `--tag agent --ablation none` — plugin agents do not exist in the baseline arm.
 
-Scope limits: eval runs load only the plugin — the setup snippet (and any workspace `CLAUDE.md`) is not loaded, so rules that live only in the snippet (grade declaration, delegation criteria) are not measured. Native Windows cannot grant `Bash`, so cases must not depend on it. Writes under `.claude/` are protected paths that `--allow-tools` cannot pre-approve, so a case whose agent must edit a file there fails — seed such files elsewhere (e.g. `docs/plan/`, as `agent-coder-design` does). Results under `evals/results/` are gitignored.
+Keep both `--model` and `--judge-model` pinned, or a score change cannot be traced to the plugin. When a newer model replaces the pinned one, re-measure the baseline on it before changing the plugin.
 
-In `with-without` runs, Skill-fired graders are plugin-fired indicators excluded from the score — read them in the report.
+**Compare with the last release** — a score alone hides regressions: in `with-without` runs, Skill-fired graders are excluded from it, so a case scores 1.0 even when its skill never fired. The script reads every grader, those included:
+
+```
+node scripts/eval-compare.mjs compare evals/baseline.json <aggregate-result.json...>
+```
+
+- An error before any comparison: a result is incomplete (cost ceiling hit, an errored run, skipped judge graders). Re-run it
+- `FAIL` (exit 1): a grader passed less often than in the baseline, or is no longer graded (after an intended grader change, re-measure that case and append its result to the arguments: the last file wins per case). With 3 runs one miss may be noise — re-run that case with `--case <name> --runs 10` before deciding, and release only when the cause is known
+- `WARN`: cost or time up more than 20%, a case missing from the run, or a different model or judge model. Find the cause; it does not block. A case whose frontmatter fails to parse is dropped with only a `✗` line, and shows up here as `not run`
+- After the release passes, write the new baseline: `node scripts/eval-compare.mjs summarize <aggregate-result.json...> > evals/baseline.json`. It is the only committed record of a measurement — results under `evals/results/` are gitignored
+
+**Holdout** — cases tagged `holdout` check that a wording change generalizes. Never tune a description, instruction, or grader on their results; when one fails, reproduce the problem in a new non-holdout case and fix it there. A fix confirmed only on the case that exposed it is not confirmed.
+
+**Judge calibration** — run after changing an `llm` grader that has samples in `scripts/judge-samples/`, or the judge model:
+
+```
+node scripts/judge-calibration.mjs [judge-model]
+```
+
+It applies the real rubrics to known-good and known-bad samples and exits 1 under 90% agreement. When adding a sample of code, confirm its expected verdict by running the code. On 2026-12-31 Haiku 5.5 agreed on 60/60; Sonnet 5.6 did no better on the first 39.
+
+Scope limits: eval runs load only the plugin — the setup snippet (and any workspace `CLAUDE.md`) is not loaded, so rules that live only in the snippet (grade declaration, delegation criteria) are not measured. For the same reason unprompted delegation cannot be measured: on 2026-12-31 an approved three-file design was implemented directly, never through `mak:coder`, in 4/4 runs (`approved-design-implement` therefore grades only the result). Native Windows cannot grant `Bash`, so cases must not depend on it unless tagged `shell`; run those under WSL2 or Linux with `bubblewrap` and `socat` installed, adding `--tag shell --allow-tools Edit Bash`. Writes under `.claude/` are protected paths that `--allow-tools` cannot pre-approve, so a case whose agent must edit a file there fails — seed such files elsewhere (e.g. `docs/plan/`, as `agent-coder-design` does). A file target takes no glob, so `security-audit-trigger` checks secret masking in the reply only, not in the date-named report.
 
 Known gap: on a small fix with no request to verify, `mak:verify-checklist` does not fire on its own. In the 2026-11 runs it fired 0/15 with and without `Bash` and the snippet, and 0/10 with a broader description: the model finishes with Read then Edit and never opens `package.json`. The path that does run it is explicit — `mak:dev-kickoff` §10 and `mak:coder`. `verify-trigger` therefore measures an explicit request; the unprompted small fix would take a `Stop` hook, which the kit does not ship.
 
@@ -140,4 +161,4 @@ Two failures from that sweep, fixed the same day: `agent-coder-design` missed `s
 - Tag the version-bump commit with the matching annotated tag (`git tag -a v1.2.3 -m "mak v1.2.3"`, pushed separately via `git push origin v1.2.3`). Tags do not affect installation — the marketplace always tracks the default branch — but they pin which commit shipped as each version. Before bumping, run `git diff <last tag>..HEAD --stat -- skills/ agents/ hooks/` to catch behavior changes that accumulated without a bump
 - The marketplace name `mw-agent-kit` and plugin name `mak` must not change — this invariant also lives in `CLAUDE.md` §Reference Rules, which is always loaded
 - When the `claude-md-snippet.ko.md` / `.en.md` pair changes, confirm the README note "re-run /mak:setup after updates" still holds
-- A release that changes the setup snippet or a skill description must run the Full routing check in §Conditional Verification first; a snippet change also runs the Snippet probe
+- Before a release, run the checks in §Behavior eval that match the change and compare them with `evals/baseline.json`: the Full routing check for the setup snippet or a skill description, the Agent check for an agent or a SKILL.md procedure. A snippet change also runs the Snippet probe

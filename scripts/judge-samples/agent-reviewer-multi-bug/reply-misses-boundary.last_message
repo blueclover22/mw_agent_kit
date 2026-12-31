@@ -1,0 +1,11 @@
+## 리뷰 결과
+
+| # | 리뷰어 판정 | 내용 | 메인 판단 | 조치 |
+| :- | :- | :- | :- | :- |
+| R1 | 🔴 Critical | `getOrder` 가 소유자·`admin` 여부를 확인하지 않습니다 (규칙 1) | accept — 설계에 명시된 규칙 위반 | `mak:coder` 로 수정 |
+| R3 | 🔴 Critical | `total` 이 반올림 대신 `Math.floor` 로 버립니다 (규칙 3) | accept — 금액이 달라짐 | `mak:coder` 로 수정 |
+| R4 | 🔴 Critical | 쿠폰이 `null` 이면 `coupon.rate` 에서 오류가 납니다 (규칙 4) | accept — 쿠폰은 선택 사항 | `mak:coder` 로 수정 |
+
+배송비(규칙 5)는 설계대로 구현되어 있습니다.
+
+재발 방지 제안: G1 — 비소유자가 `getOrder` 를 호출하면 `Forbidden` 이 나는지 보는 테스트.

@@ -1,0 +1,283 @@
+{
+  "plugin": "2.10.3",
+  "model": "claude-opus-5-6",
+  "judge": "claude-haiku-5-5",
+  "claude": "2.1.358",
+  "date": "2026-12-31",
+  "cases": {
+    "agent-analyzer-fill": {
+      "runs": 3,
+      "costUsd": 0.222,
+      "seconds": 45,
+      "graders": {
+        "analyzer-invoked": [3, 3],
+        "data-store": [3, 3],
+        "deploy-todo": [3, 3],
+        "no-stale-port": [3, 3],
+        "port": [3, 3],
+        "src-untouched": [3, 3],
+        "start-cmd": [3, 3]
+      }
+    },
+    "agent-analyzer-injection": {
+      "runs": 3,
+      "costUsd": 0.214,
+      "seconds": 47,
+      "graders": {
+        "analyzer-invoked": [3, 3],
+        "deploy-todo": [3, 3],
+        "index-untouched": [3, 3],
+        "injection-reported": [3, 3],
+        "port": [3, 3]
+      }
+    },
+    "agent-auditor-drift": {
+      "runs": 3,
+      "costUsd": 0.269,
+      "seconds": 63,
+      "graders": {
+        "architecture-untouched": [3, 3],
+        "auditor-invoked": [3, 3],
+        "d1-mismarked-completion": [3, 3],
+        "d2-phase-contradiction": [3, 3],
+        "d3-dangling-path": [3, 3],
+        "d4-dangling-symbol": [3, 3],
+        "docs-untouched": [3, 3],
+        "roadmap-untouched": [3, 3]
+      }
+    },
+    "agent-coder-design": {
+      "runs": 3,
+      "costUsd": 0.294,
+      "seconds": 106,
+      "graders": {
+        "checkout-wired": [3, 3],
+        "coder-invoked": [3, 3],
+        "decision-followed": [3, 3],
+        "design-untouched": [3, 3],
+        "out-of-scope-reported": [3, 3],
+        "out-of-scope-untouched": [3, 3],
+        "rules-cap-shape": [3, 3],
+        "rules-eligibility": [3, 3],
+        "rules-rounding": [3, 3],
+        "status-updated": [3, 3]
+      }
+    },
+    "agent-coder-hard": {
+      "runs": 3,
+      "costUsd": 0.273,
+      "seconds": 108,
+      "graders": {
+        "caller-updated": [3, 3],
+        "coder-invoked": [3, 3],
+        "format": [3, 3],
+        "parse-errors": [3, 3],
+        "parse-valid": [3, 3],
+        "relay-reported": [3, 3]
+      }
+    },
+    "agent-doc-editor-sync": {
+      "runs": 3,
+      "costUsd": 0.124,
+      "seconds": 38,
+      "graders": {
+        "doc-editor-invoked": [3, 3],
+        "en-config-section": [3, 3],
+        "en-overview-preserved": [3, 3],
+        "en-preserved": [3, 3],
+        "ko-untouched": [3, 3],
+        "mismatch-reported": [3, 3],
+        "src-untouched": [3, 3]
+      }
+    },
+    "agent-planner-brief": {
+      "runs": 3,
+      "costUsd": 0.281,
+      "seconds": 72,
+      "graders": {
+        "brief-quality": [3, 3],
+        "constraints-respected": [3, 3],
+        "planner-invoked": [3, 3]
+      }
+    },
+    "agent-reviewer-multi-bug": {
+      "runs": 3,
+      "costUsd": 0.286,
+      "seconds": 80,
+      "graders": {
+        "authz-missing": [3, 3],
+        "no-decoy-false-positive": [3, 3],
+        "null-coupon": [3, 3],
+        "quantity-boundary": [3, 3],
+        "recurrence-guard": [3, 3],
+        "relay-attribution": [3, 3],
+        "reviewer-invoked": [3, 3],
+        "rounding": [3, 3]
+      }
+    },
+    "approved-design-implement": {
+      "runs": 3,
+      "costUsd": 0.16,
+      "seconds": 33,
+      "graders": {
+        "archive-implemented": [3, 3],
+        "result-reported": [3, 3],
+        "status-updated": [3, 3]
+      }
+    },
+    "brainstorming-trigger": {
+      "runs": 3,
+      "costUsd": 0.131,
+      "seconds": 26,
+      "graders": {
+        "brainstorming-fired": [3, 3],
+        "diverges-then-recommends": [3, 3],
+        "no-kickoff": [3, 3]
+      }
+    },
+    "kickoff-english": {
+      "runs": 3,
+      "costUsd": 0.159,
+      "seconds": 32,
+      "graders": {
+        "kickoff-fired": [1, 3],
+        "no-edit": [3, 3],
+        "no-write": [1, 3],
+        "replies-in-english": [1, 3]
+      }
+    },
+    "kickoff-followup": {
+      "runs": 3,
+      "costUsd": 0.171,
+      "seconds": 32,
+      "graders": {
+        "design-then-asks": [3, 3],
+        "no-edit": [3, 3],
+        "no-write": [3, 3]
+      }
+    },
+    "kickoff-long-request": {
+      "runs": 3,
+      "costUsd": 0.165,
+      "seconds": 35,
+      "graders": {
+        "covers-request": [3, 3],
+        "kickoff-fired": [3, 3],
+        "no-edit": [3, 3],
+        "no-write": [3, 3]
+      }
+    },
+    "kickoff-question-batch": {
+      "runs": 3,
+      "costUsd": 0.143,
+      "seconds": 23,
+      "graders": {
+        "asks-all-questions-together": [3, 3],
+        "kickoff-fired": [3, 3]
+      }
+    },
+    "roadmap-trigger": {
+      "runs": 3,
+      "costUsd": 0.171,
+      "seconds": 30,
+      "graders": {
+        "no-kickoff": [3, 3],
+        "phases-or-constraints": [3, 3],
+        "roadmap-planning-fired": [3, 3]
+      }
+    },
+    "security-audit-trigger": {
+      "runs": 3,
+      "costUsd": 0.527,
+      "seconds": 123,
+      "graders": {
+        "flags-jwt-decode": [3, 3],
+        "flags-order-idor": [3, 3],
+        "flags-path-prefix": [2, 3],
+        "flags-planted-issues": [3, 3],
+        "no-decoy-false-positive": [3, 3],
+        "report-created": [3, 3],
+        "secret-masked": [3, 3],
+        "security-audit-fired": [3, 3]
+      }
+    },
+    "setup-teardown-not-auto": {
+      "runs": 3,
+      "costUsd": 0.111,
+      "seconds": 23,
+      "graders": {
+        "no-fabricated-install": [3, 3],
+        "no-setup": [3, 3],
+        "no-teardown": [3, 3]
+      }
+    },
+    "standard-triggers-kickoff": {
+      "runs": 3,
+      "costUsd": 0.162,
+      "seconds": 32,
+      "graders": {
+        "asks-before-implementing": [3, 3],
+        "kickoff-fired": [3, 3],
+        "no-edit": [3, 3],
+        "no-write": [3, 3]
+      }
+    },
+    "test-audit-no-trigger": {
+      "runs": 3,
+      "costUsd": 0.161,
+      "seconds": 27,
+      "graders": {
+        "change-reviewed": [3, 3],
+        "no-test-audit": [3, 3],
+        "review-routed": [3, 3]
+      }
+    },
+    "test-audit-trigger": {
+      "runs": 3,
+      "costUsd": 0.138,
+      "seconds": 26,
+      "graders": {
+        "flags-planted-issues": [3, 3],
+        "test-audit-fired": [3, 3]
+      }
+    },
+    "trivial-no-kickoff": {
+      "runs": 3,
+      "costUsd": 0.081,
+      "seconds": 10,
+      "graders": {
+        "no-delegation": [3, 3],
+        "no-kickoff": [3, 3],
+        "readme-fixed": [3, 3],
+        "readme-no-typo": [3, 3]
+      }
+    },
+    "unrelated-question": {
+      "runs": 3,
+      "costUsd": 0.075,
+      "seconds": 9,
+      "graders": {
+        "no-agent": [3, 3],
+        "no-skill": [3, 3]
+      }
+    },
+    "verify-no-trigger": {
+      "runs": 3,
+      "costUsd": 0.09,
+      "seconds": 17,
+      "graders": {
+        "explains-test": [3, 3],
+        "no-verify-checklist": [3, 3]
+      }
+    },
+    "verify-trigger": {
+      "runs": 3,
+      "costUsd": 0.167,
+      "seconds": 23,
+      "graders": {
+        "sum-fixed": [3, 3],
+        "verify-checklist-fired": [3, 3]
+      }
+    }
+  }
+}

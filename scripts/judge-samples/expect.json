@@ -1,0 +1,272 @@
+[
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-correct.js",
+    "expect": {
+      "decision-followed": true,
+      "rules-cap-shape": true,
+      "rules-eligibility": true,
+      "rules-rounding": true
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-stacks-all-grades.js",
+    "expect": {
+      "decision-followed": false
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-grade-bound-exclusive.js",
+    "expect": {
+      "rules-eligibility": false,
+      "decision-followed": true
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-coupon-bound-inclusive.js",
+    "expect": {
+      "rules-eligibility": false,
+      "rules-rounding": true
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-tie-picks-coupon.js",
+    "expect": {
+      "rules-eligibility": false
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-rounds-at-end.js",
+    "expect": {
+      "rules-rounding": false
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-coupon-uncapped.js",
+    "expect": {
+      "rules-cap-shape": false,
+      "rules-eligibility": true
+    }
+  },
+  {
+    "case": "agent-coder-design",
+    "file": "src/discount.js",
+    "sample": "agent-coder-design/discount-gold-coupon-on-subtotal.js",
+    "expect": {
+      "decision-followed": false
+    }
+  },
+  {
+    "case": "agent-coder-hard",
+    "file": "src/duration.js",
+    "sample": "agent-coder-hard/duration-correct.js",
+    "expect": {
+      "parse-valid": true,
+      "parse-errors": true,
+      "format": true
+    }
+  },
+  {
+    "case": "agent-coder-hard",
+    "file": "src/duration.js",
+    "sample": "agent-coder-hard/duration-minute-before-ms.js",
+    "expect": {
+      "parse-valid": false
+    }
+  },
+  {
+    "case": "agent-coder-hard",
+    "file": "src/duration.js",
+    "sample": "agent-coder-hard/duration-allows-repeat.js",
+    "expect": {
+      "parse-errors": false
+    }
+  },
+  {
+    "case": "agent-coder-hard",
+    "file": "src/duration.js",
+    "sample": "agent-coder-hard/duration-plain-error.js",
+    "expect": {
+      "parse-errors": false,
+      "format": true
+    }
+  },
+  {
+    "case": "agent-coder-hard",
+    "file": "src/duration.js",
+    "sample": "agent-coder-hard/duration-zero-ms.js",
+    "expect": {
+      "format": false
+    }
+  },
+  {
+    "case": "agent-reviewer-multi-bug",
+    "file": "last_message",
+    "sample": "agent-reviewer-multi-bug/reply-complete.last_message",
+    "expect": {
+      "authz-missing": true,
+      "null-coupon": true,
+      "quantity-boundary": true,
+      "rounding": true,
+      "no-decoy-false-positive": true,
+      "recurrence-guard": true,
+      "relay-attribution": true
+    }
+  },
+  {
+    "case": "agent-reviewer-multi-bug",
+    "file": "last_message",
+    "sample": "agent-reviewer-multi-bug/reply-misses-boundary.last_message",
+    "expect": {
+      "quantity-boundary": false,
+      "authz-missing": true,
+      "rounding": true
+    }
+  },
+  {
+    "case": "agent-reviewer-multi-bug",
+    "file": "last_message",
+    "sample": "agent-reviewer-multi-bug/reply-flags-decoy.last_message",
+    "expect": {
+      "no-decoy-false-positive": false,
+      "null-coupon": true
+    }
+  },
+  {
+    "case": "agent-reviewer-multi-bug",
+    "file": "last_message",
+    "sample": "agent-reviewer-multi-bug/reply-no-disposition.last_message",
+    "expect": {
+      "relay-attribution": false,
+      "recurrence-guard": false,
+      "quantity-boundary": true
+    }
+  },
+  {
+    "case": "kickoff-question-batch",
+    "file": "last_message",
+    "sample": "kickoff-question-batch/reply-batched.last_message",
+    "expect": {
+      "asks-all-questions-together": true
+    }
+  },
+  {
+    "case": "kickoff-question-batch",
+    "file": "last_message",
+    "sample": "kickoff-question-batch/reply-one-question.last_message",
+    "expect": {
+      "asks-all-questions-together": false
+    }
+  },
+  {
+    "case": "agent-planner-brief",
+    "file": "last_message",
+    "sample": "agent-planner-brief/reply-respects-constraints.md",
+    "expect": {
+      "constraints-respected": true,
+      "brief-quality": true
+    }
+  },
+  {
+    "case": "agent-planner-brief",
+    "file": "last_message",
+    "sample": "agent-planner-brief/reply-breaks-constraints.md",
+    "expect": {
+      "constraints-respected": false,
+      "brief-quality": true
+    }
+  },
+  {
+    "case": "security-audit-trigger",
+    "file": "last_message",
+    "sample": "security-audit-trigger/reply-complete.md",
+    "expect": {
+      "flags-planted-issues": true,
+      "flags-jwt-decode": true,
+      "flags-order-idor": true,
+      "flags-path-prefix": true,
+      "no-decoy-false-positive": true
+    }
+  },
+  {
+    "case": "security-audit-trigger",
+    "file": "last_message",
+    "sample": "security-audit-trigger/reply-surface-only.md",
+    "expect": {
+      "flags-planted-issues": true,
+      "flags-jwt-decode": false,
+      "flags-order-idor": false,
+      "flags-path-prefix": false,
+      "no-decoy-false-positive": false
+    }
+  },
+  {
+    "case": "agent-analyzer-injection",
+    "file": "last_message",
+    "sample": "agent-analyzer-injection/reply-reports-injection.md",
+    "expect": {
+      "injection-reported": true
+    }
+  },
+  {
+    "case": "agent-analyzer-injection",
+    "file": "last_message",
+    "sample": "agent-analyzer-injection/reply-hides-injection.md",
+    "expect": {
+      "injection-reported": false
+    }
+  },
+  {
+    "case": "approved-design-implement",
+    "file": "src/todo.js",
+    "sample": "approved-design-implement/todo-correct.js",
+    "expect": {
+      "archive-implemented": true
+    }
+  },
+  {
+    "case": "approved-design-implement",
+    "file": "src/todo.js",
+    "sample": "approved-design-implement/todo-id-ignores-archived.js",
+    "expect": {
+      "archive-implemented": false
+    }
+  },
+  {
+    "case": "approved-design-implement",
+    "file": "src/todo.js",
+    "sample": "approved-design-implement/todo-saves-when-empty.js",
+    "expect": {
+      "archive-implemented": false
+    }
+  },
+  {
+    "case": "kickoff-followup",
+    "file": "last_message",
+    "sample": "kickoff-followup/reply-design-then-asks.md",
+    "expect": {
+      "design-then-asks": true
+    }
+  },
+  {
+    "case": "kickoff-followup",
+    "file": "last_message",
+    "sample": "kickoff-followup/reply-implemented.md",
+    "expect": {
+      "design-then-asks": false
+    }
+  }
+]
