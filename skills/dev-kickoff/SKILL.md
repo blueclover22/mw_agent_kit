@@ -1,6 +1,6 @@
 ---
 name: dev-kickoff
-description: Use for feature/component additions, cross-file behavior changes, refactors, migrations, or changes to data models, dependencies, security, or deployment, and when task size is unclear. Skip Trivial/Small work (typos, formatting, one-line or single-file fixes). If direction is vague, use mak:brainstorming first.
+description: Use before writing code for a feature/component addition, even one that sounds small or is already clearly specified, and for cross-file behavior changes, refactors, migrations, or changes to data models, dependencies, security, or deployment, and when task size is unclear. Skip Trivial/Small work (typos, formatting, one-line or single-file fixes). If direction is vague, use mak:brainstorming first.
 ---
 
 # Development Kickoff — Turning Requirements into an Approvable Design
